@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>07 · Theming — Bootstrap 5</title>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/">← Bootstrap 5</a>
+        <div class="d-flex align-items-center gap-3">
+          <span class="navbar-text">07 · Theming</span>
+          <div class="form-check form-switch mb-0">
+            <input class="form-check-input" type="checkbox" id="themeSwitch">
+            <label class="form-check-label small" for="themeSwitch">Dark</label>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <header class="mb-5">
+        <p class="text-uppercase text-body-secondary small mb-1">Bloque 07</p>
+        <h1 class="display-5 mb-2">Theming y customización</h1>
+        <p class="lead text-body-secondary mb-0">
+          Cómo personalizar Bootstrap: CSS variables vs variables Sass,
+          cambio de colores, fuentes, dark mode, y cómo importar solo las
+          partes que usas para reducir el bundle.
+        </p>
+      </header>
+
+      <!-- =================================================================
+           1. Dos sistemas: CSS variables y Sass variables
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">1. Dos sistemas para customizar</h2>
+        <p>Bootstrap 5 te deja personalizarlo de dos formas:</p>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title">A) CSS variables (en runtime)</h5>
+                <p class="card-text">
+                  Sobrescribes <code>--bs-*</code> con CSS normal. Muy rápido,
+                  cambia al vuelo, no necesitas recompilar Sass. Limitación:
+                  algunas cosas (mapas de colores generados, breakpoints) no
+                  se pueden tocar solo con CSS variables.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title">B) Variables Sass (en build)</h5>
+                <p class="card-text">
+                  Sobrescribes <code>$primary</code>, <code>$font-family-base</code>...
+                  antes de importar Bootstrap. Más potente: regenera la paleta
+                  entera. Es lo que hacemos en <code>src/scss/main.scss</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="demo">
+          <div class="demo__preview">
+            <p class="small text-body-secondary mb-2">A) CSS variable inline:</p>
+            <div class="p-3 rounded text-white" style="background: var(--bs-primary);">
+              Fondo con <code class="text-white">var(--bs-primary)</code>
+            </div>
+            <p class="small text-body-secondary mb-2 mt-3">A bis) Sobrescribiendo a un elemento concreto:</p>
+            <div class="p-3 rounded text-white" style="--bs-primary: #6f42c1; background: var(--bs-primary);">
+              Aquí cambiamos <code class="text-white">--bs-primary</code> solo en este div
+            </div>
+          </div>
+          <pre class="demo__code"><code>/* A) CSS variables (CSS normal) */
+:root {
+  --bs-primary: #6f42c1;
+  --bs-primary-rgb: 111, 66, 193;
+}
+
+// B) Variables Sass (en main.scss, antes de importar Bootstrap)
+@import "bootstrap/scss/functions";
+$primary: #6f42c1;
+$font-family-base: 'Inter', sans-serif;
+$border-radius: 0.5rem;
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/bootstrap";</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           2. Las CSS variables más útiles
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">2. CSS variables que más vas a usar</h2>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead>
+              <tr><th>Variable</th><th>Para qué</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>--bs-body-bg</code></td><td>Fondo de la página</td></tr>
+              <tr><td><code>--bs-body-color</code></td><td>Color de texto principal</td></tr>
+              <tr><td><code>--bs-border-color</code></td><td>Color de bordes por defecto</td></tr>
+              <tr><td><code>--bs-border-radius</code></td><td>Radio de bordes base</td></tr>
+              <tr><td><code>--bs-primary</code></td><td>Color primario (igual con success, danger...)</td></tr>
+              <tr><td><code>--bs-primary-rgb</code></td><td>RGB del primario (para opacidades)</td></tr>
+              <tr><td><code>--bs-tertiary-bg</code></td><td>Fondo terciario (navbars, footers)</td></tr>
+              <tr><td><code>--bs-font-sans-serif</code></td><td>Fuente base</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3. Dark mode
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">3. Dark mode</h2>
+        <p>
+          Bootstrap 5.3 trae dark mode integrado. Activas un tema cambiando
+          el atributo <code>data-bs-theme</code> en <code>&lt;html&gt;</code>
+          (o en cualquier contenedor para aplicar dark solo a una zona).
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <p class="small text-body-secondary mb-2">Prueba el switch del navbar 👆 — cambia toda la página.</p>
+            <p class="small text-body-secondary mb-2">También puedes aplicar dark a una zona concreta:</p>
+            <div data-bs-theme="dark" class="p-3 rounded border bg-body text-body">
+              <h5 class="mb-2">Solo este bloque está en dark</h5>
+              <p class="mb-2">Esto se logra con <code>data-bs-theme="dark"</code> en el contenedor.</p>
+              <button class="btn btn-primary btn-sm">Botón</button>
+              <button class="btn btn-outline-secondary btn-sm">Outline</button>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Tema global: en el html --&gt;
+&lt;html data-bs-theme="dark"&gt;
+  ...
+&lt;/html&gt;
+
+&lt;!-- Tema solo en una zona concreta de la página --&gt;
+&lt;div data-bs-theme="dark" class="p-3 rounded border bg-body text-body"&gt;
+  &lt;h5&gt;Solo este bloque está en dark&lt;/h5&gt;
+  &lt;p&gt;Esto se logra con data-bs-theme="dark" en el contenedor.&lt;/p&gt;
+  &lt;button class="btn btn-primary btn-sm"&gt;Botón&lt;/button&gt;
+  &lt;button class="btn btn-outline-secondary btn-sm"&gt;Outline&lt;/button&gt;
+&lt;/div&gt;
+
+// Toggle entre light y dark con JS
+const root = document.documentElement;
+const current = root.getAttribute('data-bs-theme');
+root.setAttribute('data-bs-theme', current === 'dark' ? 'light' : 'dark');</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. Crear un color custom
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">4. Crear un color propio (Sass)</h2>
+        <p>
+          Si quieres añadir un color nuevo (por ejemplo "brand") con todas
+          sus variantes (<code>.btn-brand</code>, <code>.bg-brand</code>,
+          <code>.text-brand</code>), tienes que extender el mapa
+          <code>$theme-colors</code> en Sass.
+        </p>
+        <pre class="demo__code"><code>// En main.scss, ANTES de importar Bootstrap entero
+@import "bootstrap/scss/functions";
+
+$brand: #ff6b35;
+
+$custom-colors: (
+  "brand": $brand
+);
+
+$theme-colors: map-merge($theme-colors, $custom-colors);
+
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/bootstrap";
+
+// A partir de aquí ya existen .btn-brand, .bg-brand, .text-brand, etc.</code></pre>
+      </section>
+
+      <!-- =================================================================
+           5. Tree-shaking
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">5. Importar solo lo que usas (tree-shaking)</h2>
+        <p>
+          Para reducir el bundle, en proyectos reales se importa solo el
+          subset de Bootstrap que se usa, tanto en JS como en CSS.
+        </p>
+        <h3 class="h6 mt-3">JS — importar componentes sueltos</h3>
+        <div class="demo">
+          <div class="demo__preview text-body-secondary small">
+            En vez de <code>import * as bootstrap from 'bootstrap'</code>, que mete
+            todo el JS, importa solo los componentes que uses.
+          </div>
+          <pre class="demo__code"><code>// Antes (lo que tenemos ahora en main.js — cómodo para aprender)
+import * as bootstrap from 'bootstrap';
+
+// Después (optimizado para producción)
+import { Modal, Tooltip, Collapse } from 'bootstrap';
+
+// Inicialización manual de tooltips
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((element) =&gt; {
+  new Tooltip(element);
+});</code></pre>
+        </div>
+
+        <h3 class="h6 mt-4">CSS — importar solo módulos</h3>
+        <div class="demo">
+          <div class="demo__preview text-body-secondary small">
+            En vez de <code>@import "bootstrap/scss/bootstrap"</code>, que mete todos
+            los componentes, importas solo los que vas a usar.
+          </div>
+          <pre class="demo__code"><code>// Núcleo obligatorio
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/root";
+
+// Reboot y tipografía
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+
+// Solo lo que uses
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/utilities";
+@import "bootstrap/scss/utilities/api";</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           6. Bootstrap Icons
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">6. Bootstrap Icons</h2>
+        <p>
+          Bootstrap tiene su propio set de iconos en un paquete separado
+          (<code>bootstrap-icons</code>). Para usarlos, importa el CSS de
+          iconos en tu <code>main.scss</code>:
+        </p>
+        <pre class="demo__code"><code>// En main.scss
+@import "bootstrap-icons/font/bootstrap-icons";
+
+&lt;!-- En el HTML --&gt;
+&lt;i class="bi bi-heart-fill text-danger"&gt;&lt;/i&gt;
+&lt;i class="bi bi-house"&gt;&lt;/i&gt;
+&lt;i class="bi bi-gear"&gt;&lt;/i&gt;</code></pre>
+      </section>
+
+    </main>
+
+    <footer class="border-top py-4 mt-5">
+      <div class="container footer-strong d-flex justify-content-between align-items-center small">
+        <a href="/06-formularios/">← Anterior: 06 · Formularios</a>
+        <a href="/">Volver al índice</a>
+      </div>
+    </footer>
+
+    <script type="module">
+      const themeSwitch = document.getElementById('themeSwitch');
+      themeSwitch.addEventListener('change', (event) => {
+        document.documentElement.setAttribute('data-bs-theme', event.currentTarget.checked ? 'dark' : 'light');
+      });
+    </script>
+  </body>
+</html>

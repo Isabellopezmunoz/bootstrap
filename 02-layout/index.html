@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>02 · Layout — Bootstrap 5</title>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/">← Bootstrap 5</a>
+        <span class="navbar-text">02 · Layout</span>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <header class="mb-5">
+        <p class="text-uppercase text-body-secondary small mb-1">Bloque 02</p>
+        <h1 class="display-5 mb-2">Layout</h1>
+        <p class="lead text-body-secondary mb-0">
+          El grid de 12 columnas a fondo: <code>row</code>, <code>col</code>,
+          gutters, ordering, alineación, auto-layout y el nuevo CSS Grid de
+          Bootstrap 5.
+        </p>
+      </header>
+
+      <!-- =================================================================
+           1. El grid de 12 columnas
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">1. El grid de 12 columnas</h2>
+        <p>
+          Bootstrap divide cada fila en 12 partes iguales. Cada
+          <code>.col-*</code> ocupa el número de partes que indiques. La suma
+          de las columnas dentro de una fila <strong>no tiene que llegar a 12</strong>:
+          si suman menos, queda hueco libre; si suman más, lo que sobra salta a la
+          siguiente línea.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row g-2">
+              <div class="col-6"><div class="grid-cell">col-6</div></div>
+              <div class="col-6"><div class="grid-cell">col-6</div></div>
+            </div>
+            <div class="row g-2 mt-2">
+              <div class="col-4"><div class="grid-cell">col-4</div></div>
+              <div class="col-4"><div class="grid-cell">col-4</div></div>
+              <div class="col-4"><div class="grid-cell">col-4</div></div>
+            </div>
+            <div class="row g-2 mt-2">
+              <div class="col-3"><div class="grid-cell">col-3</div></div>
+              <div class="col-6"><div class="grid-cell">col-6</div></div>
+              <div class="col-3"><div class="grid-cell">col-3</div></div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="row"&gt;
+  &lt;div class="col-6"&gt;col-6&lt;/div&gt;
+  &lt;div class="col-6"&gt;col-6&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="row"&gt;
+  &lt;div class="col-4"&gt;col-4&lt;/div&gt;
+  &lt;div class="col-4"&gt;col-4&lt;/div&gt;
+  &lt;div class="col-4"&gt;col-4&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="row"&gt;
+  &lt;div class="col-3"&gt;col-3&lt;/div&gt;
+  &lt;div class="col-6"&gt;col-6&lt;/div&gt;
+  &lt;div class="col-3"&gt;col-3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           2. Columnas responsive
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">2. Columnas responsive</h2>
+        <p>
+          Las clases se combinan: aplicas una para cada breakpoint. Recuerda:
+          la clase con prefijo <strong>aplica desde ese ancho hacia arriba</strong>.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row g-2">
+              <div class="col-12 col-md-6 col-lg-4"><div class="grid-cell">12 / 6 / 4</div></div>
+              <div class="col-12 col-md-6 col-lg-4"><div class="grid-cell">12 / 6 / 4</div></div>
+              <div class="col-12 col-md-12 col-lg-4"><div class="grid-cell">12 / 12 / 4</div></div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="row"&gt;
+  &lt;div class="col-12 col-md-6 col-lg-4"&gt;12 / 6 / 4&lt;/div&gt;
+  &lt;div class="col-12 col-md-6 col-lg-4"&gt;12 / 6 / 4&lt;/div&gt;
+  &lt;div class="col-12 col-md-12 col-lg-4"&gt;12 / 12 / 4&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <p class="mb-0 small text-body-secondary">
+          Lectura: <em>"en móvil ocupa 12, desde tablet 6, desde desktop 4"</em>.
+        </p>
+      </section>
+
+      <!-- =================================================================
+           3. Auto-layout
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">3. Auto-layout (sin número)</h2>
+        <p>
+          Si pones <code>.col</code> sin número, todas las columnas de la fila
+          se reparten el espacio a partes iguales. Si quieres que una se ajuste
+          a su contenido, usa <code>.col-auto</code>.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row g-2 mb-2">
+              <div class="col"><div class="grid-cell">col</div></div>
+              <div class="col"><div class="grid-cell">col</div></div>
+              <div class="col"><div class="grid-cell">col</div></div>
+            </div>
+            <div class="row g-2">
+              <div class="col"><div class="grid-cell">col (rellena)</div></div>
+              <div class="col-auto"><div class="grid-cell">col-auto (tan ancho como su texto)</div></div>
+              <div class="col"><div class="grid-cell">col (rellena)</div></div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="row"&gt;
+  &lt;div class="col"&gt;col&lt;/div&gt;
+  &lt;div class="col"&gt;col&lt;/div&gt;
+  &lt;div class="col"&gt;col&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="row"&gt;
+  &lt;div class="col"&gt;col&lt;/div&gt;
+  &lt;div class="col-auto"&gt;col-auto&lt;/div&gt;
+  &lt;div class="col"&gt;col&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. Gutters
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">4. Gutters (separación entre columnas)</h2>
+        <p>
+          El espacio entre columnas se controla con las clases
+          <code>g-*</code> (ambos ejes), <code>gx-*</code> (horizontal) y
+          <code>gy-*</code> (vertical). Van del <strong>0 al 5</strong>.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <p class="small text-body-secondary mb-1">Sin gutter — <code>g-0</code></p>
+            <div class="row g-0 mb-3">
+              <div class="col-4"><div class="grid-cell">a</div></div>
+              <div class="col-4"><div class="grid-cell">b</div></div>
+              <div class="col-4"><div class="grid-cell">c</div></div>
+            </div>
+            <p class="small text-body-secondary mb-1">Gutter normal — <code>g-3</code></p>
+            <div class="row g-3 mb-3">
+              <div class="col-4"><div class="grid-cell">a</div></div>
+              <div class="col-4"><div class="grid-cell">b</div></div>
+              <div class="col-4"><div class="grid-cell">c</div></div>
+            </div>
+            <p class="small text-body-secondary mb-1">Gutter grande — <code>g-5</code></p>
+            <div class="row g-5 mb-3">
+              <div class="col-4"><div class="grid-cell">a</div></div>
+              <div class="col-4"><div class="grid-cell">b</div></div>
+              <div class="col-4"><div class="grid-cell">c</div></div>
+            </div>
+            <p class="small text-body-secondary mb-1">Horizontal 4, vertical 2 — <code>gx-4 gy-2</code> (con 6 hijos para que se vea la separación vertical)</p>
+            <div class="row gx-4 gy-2">
+              <div class="col-4"><div class="grid-cell">a</div></div>
+              <div class="col-4"><div class="grid-cell">b</div></div>
+              <div class="col-4"><div class="grid-cell">c</div></div>
+              <div class="col-4"><div class="grid-cell">d</div></div>
+              <div class="col-4"><div class="grid-cell">e</div></div>
+              <div class="col-4"><div class="grid-cell">f</div></div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Sin gutter --&gt;
+&lt;div class="row g-0"&gt;
+  &lt;div class="col-4"&gt;a&lt;/div&gt;
+  &lt;div class="col-4"&gt;b&lt;/div&gt;
+  &lt;div class="col-4"&gt;c&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Gutter normal --&gt;
+&lt;div class="row g-3"&gt;
+  &lt;div class="col-4"&gt;a&lt;/div&gt;
+  &lt;div class="col-4"&gt;b&lt;/div&gt;
+  &lt;div class="col-4"&gt;c&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Gutter grande --&gt;
+&lt;div class="row g-5"&gt;
+  &lt;div class="col-4"&gt;a&lt;/div&gt;
+  &lt;div class="col-4"&gt;b&lt;/div&gt;
+  &lt;div class="col-4"&gt;c&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Horizontal 4, vertical 2 (6 hijos para ver la separación vertical) --&gt;
+&lt;div class="row gx-4 gy-2"&gt;
+  &lt;div class="col-4"&gt;a&lt;/div&gt;
+  &lt;div class="col-4"&gt;b&lt;/div&gt;
+  &lt;div class="col-4"&gt;c&lt;/div&gt;
+  &lt;div class="col-4"&gt;d&lt;/div&gt;
+  &lt;div class="col-4"&gt;e&lt;/div&gt;
+  &lt;div class="col-4"&gt;f&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5. Alineación
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">5. Alineación horizontal y vertical</h2>
+        <p>
+          Como <code>.row</code> es un flex container, puedes usar
+          <code>justify-content-*</code> (eje horizontal) y
+          <code>align-items-*</code> (eje vertical).
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <p class="small text-body-secondary mb-1"><code>justify-content-center</code></p>
+            <div class="row justify-content-center g-2 mb-3">
+              <div class="col-3"><div class="grid-cell">a</div></div>
+              <div class="col-3"><div class="grid-cell">b</div></div>
+            </div>
+            <p class="small text-body-secondary mb-1"><code>justify-content-between</code></p>
+            <div class="row justify-content-between g-2 mb-3">
+              <div class="col-3"><div class="grid-cell">a</div></div>
+              <div class="col-3"><div class="grid-cell">b</div></div>
+            </div>
+            <p class="small text-body-secondary mb-1"><code>align-items-center</code> (con filas altas)</p>
+            <div class="row align-items-center g-2" style="min-height: 120px; background: var(--bs-tertiary-bg); border-radius: var(--bs-border-radius);">
+              <div class="col-4"><div class="grid-cell">centrado</div></div>
+              <div class="col-4"><div class="grid-cell" style="padding: 2rem 1rem;">alto</div></div>
+              <div class="col-4"><div class="grid-cell">centrado</div></div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- justify-content-center: las columnas se agrupan al centro --&gt;
+&lt;div class="row justify-content-center"&gt;
+  &lt;div class="col-3"&gt;a&lt;/div&gt;
+  &lt;div class="col-3"&gt;b&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- justify-content-between: una a cada extremo --&gt;
+&lt;div class="row justify-content-between"&gt;
+  &lt;div class="col-3"&gt;a&lt;/div&gt;
+  &lt;div class="col-3"&gt;b&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- align-items-center: alinea verticalmente al centro --&gt;
+&lt;div class="row align-items-center" style="min-height: 120px;"&gt;
+  &lt;div class="col-4"&gt;centrado&lt;/div&gt;
+  &lt;div class="col-4" style="padding: 2rem 1rem;"&gt;alto&lt;/div&gt;
+  &lt;div class="col-4"&gt;centrado&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Opciones de justify-content: start | center | end | between | around | evenly --&gt;
+&lt;!-- Opciones de align-items:     start | center | end | baseline | stretch --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           6. Ordering
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">6. Reordenar columnas</h2>
+        <p>
+          Con <code>order-*</code> (del 1 al 5, más <code>first</code> y
+          <code>last</code>) puedes cambiar el orden visual sin tocar el HTML.
+          Muy útil para que en móvil aparezca primero un bloque y en desktop otro.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row g-2">
+              <div class="col order-3"><div class="grid-cell">HTML: 1 · order-3</div></div>
+              <div class="col order-1"><div class="grid-cell">HTML: 2 · order-1</div></div>
+              <div class="col order-2"><div class="grid-cell">HTML: 3 · order-2</div></div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="row"&gt;
+  &lt;div class="col order-3"&gt;HTML: 1&lt;/div&gt;
+  &lt;div class="col order-1"&gt;HTML: 2&lt;/div&gt;
+  &lt;div class="col order-2"&gt;HTML: 3&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- También responsive: order-md-last cambia el orden a partir de md --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           7. Offset y row-cols
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">7. Offset y <code>row-cols</code></h2>
+        <p>
+          <code>offset-*</code> desplaza la columna hacia la derecha N columnas.
+          <code>row-cols-*</code> define cuántas columnas por fila quieres sin
+          tener que indicar el ancho en cada hijo.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <p class="small text-body-secondary mb-1"><code>offset-md-2</code> sobre col-md-4</p>
+            <div class="row g-2 mb-3">
+              <div class="col-md-4 offset-md-2"><div class="grid-cell">col-md-4 offset-md-2</div></div>
+              <div class="col-md-4"><div class="grid-cell">col-md-4</div></div>
+            </div>
+            <p class="small text-body-secondary mb-1"><code>row-cols-1 row-cols-md-3</code></p>
+            <div class="row row-cols-1 row-cols-md-3 g-2">
+              <div class="col"><div class="grid-cell">a</div></div>
+              <div class="col"><div class="grid-cell">b</div></div>
+              <div class="col"><div class="grid-cell">c</div></div>
+              <div class="col"><div class="grid-cell">d</div></div>
+              <div class="col"><div class="grid-cell">e</div></div>
+              <div class="col"><div class="grid-cell">f</div></div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- offset-md-2: empuja la columna 2 posiciones hacia la derecha desde md --&gt;
+&lt;div class="row"&gt;
+  &lt;div class="col-md-4 offset-md-2"&gt;col-md-4 offset-md-2&lt;/div&gt;
+  &lt;div class="col-md-4"&gt;col-md-4&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- row-cols: en móvil 1 columna por fila, desde md 3 por fila --&gt;
+&lt;div class="row row-cols-1 row-cols-md-3 g-2"&gt;
+  &lt;div class="col"&gt;a&lt;/div&gt;
+  &lt;div class="col"&gt;b&lt;/div&gt;
+  &lt;div class="col"&gt;c&lt;/div&gt;
+  &lt;div class="col"&gt;d&lt;/div&gt;
+  &lt;div class="col"&gt;e&lt;/div&gt;
+  &lt;div class="col"&gt;f&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           8. Flex utilities
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">8. Flex utilities (fuera del grid)</h2>
+        <p>
+          Bootstrap expone utilidades flex para cualquier contenedor, sin
+          necesidad de <code>row/col</code>: <code>d-flex</code>,
+          <code>justify-content-*</code>, <code>align-items-*</code>,
+          <code>flex-row/column</code>, <code>flex-wrap</code>, <code>gap-*</code>.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="d-flex justify-content-between align-items-center gap-2 p-2 border rounded mb-2">
+              <span class="grid-cell mb-0">izquierda</span>
+              <span class="grid-cell mb-0">centro</span>
+              <span class="grid-cell mb-0">derecha</span>
+            </div>
+            <div class="d-flex flex-column gap-2 p-2 border rounded">
+              <span class="grid-cell mb-0">columna 1</span>
+              <span class="grid-cell mb-0">columna 2</span>
+              <span class="grid-cell mb-0">columna 3</span>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Fila horizontal con separación y los hijos en los extremos --&gt;
+&lt;div class="d-flex justify-content-between align-items-center gap-2 p-2 border rounded"&gt;
+  &lt;span&gt;izquierda&lt;/span&gt;
+  &lt;span&gt;centro&lt;/span&gt;
+  &lt;span&gt;derecha&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Apilados verticalmente --&gt;
+&lt;div class="d-flex flex-column gap-2 p-2 border rounded"&gt;
+  &lt;span&gt;columna 1&lt;/span&gt;
+  &lt;span&gt;columna 2&lt;/span&gt;
+  &lt;span&gt;columna 3&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           9. CSS Grid de Bootstrap
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">9. CSS Grid de Bootstrap (opcional, más potente)</h2>
+        <p>
+          A partir de Bootstrap 5.1 hay un grid opcional basado en CSS Grid
+          nativo (no flexbox). Usa <code>.grid</code> + <code>.g-col-*</code>
+          y trabaja con 12 columnas igual, pero te permite cosas que el grid
+          clásico no, como <code>.g-start-*</code> para empezar en una columna
+          concreta.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="grid gap-2 mb-2">
+              <div class="g-col-6"><div class="grid-cell">g-col-6</div></div>
+              <div class="g-col-6"><div class="grid-cell">g-col-6</div></div>
+              <div class="g-col-4"><div class="grid-cell">g-col-4</div></div>
+              <div class="g-col-4 g-start-7"><div class="grid-cell">g-col-4 · g-start-7</div></div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="grid gap-2"&gt;
+  &lt;div class="g-col-6"&gt;g-col-6&lt;/div&gt;
+  &lt;div class="g-col-6"&gt;g-col-6&lt;/div&gt;
+  &lt;div class="g-col-4"&gt;g-col-4&lt;/div&gt;
+  &lt;div class="g-col-4 g-start-7"&gt;empieza en col 7&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <p class="mb-0 small text-body-secondary">
+          En el día a día usarás el grid clásico (<code>row/col</code>). Este
+          es para casos donde necesitas posicionamiento explícito.
+        </p>
+      </section>
+
+    </main>
+
+    <footer class="border-top py-4 mt-5">
+      <div class="container footer-strong d-flex justify-content-between align-items-center small">
+        <a href="/01-fundamentos/">← Anterior: 01 · Fundamentos</a>
+        <a href="/03-tipografia-utilidades/">Siguiente: 03 · Tipografía y utilidades →</a>
+      </div>
+    </footer>
+  </body>
+</html>

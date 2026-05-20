@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>01 · Fundamentos — Bootstrap 5</title>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/">← Bootstrap 5</a>
+        <span class="navbar-text">01 · Fundamentos</span>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <header class="mb-5">
+        <p class="text-uppercase text-body-secondary small mb-1">Bloque 01</p>
+        <h1 class="display-5 mb-2">Fundamentos de Bootstrap 5</h1>
+        <p class="lead text-body-secondary mb-0">
+          Lo mínimo que hay que entender antes de tocar componentes:
+          qué es Bootstrap, cómo se instala, qué es mobile-first y cómo
+          funcionan los breakpoints.
+        </p>
+      </header>
+
+      <!-- =================================================================
+           1. ¿Qué es Bootstrap?
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">1. ¿Qué es Bootstrap?</h2>
+        <p>
+          Bootstrap es una <strong>librería de CSS</strong> (con algo de JS)
+          que ofrece clases predefinidas para construir interfaces responsive
+          rápidamente. Te da cuatro cosas:
+        </p>
+        <ul>
+          <li>
+            <strong>Sistema de rejilla</strong> de 12 columnas basado en flexbox
+            (luego veremos también el de CSS Grid).
+          </li>
+          <li>
+            <strong>Utilidades atómicas</strong>: clases cortas tipo
+            <code>mt-3</code>, <code>d-flex</code>, <code>text-center</code>.
+          </li>
+          <li>
+            <strong>Componentes</strong> ya estilizados: botones, navbars,
+            modales, cards, formularios.
+          </li>
+          <li>
+            <strong>Sistema de theming</strong>: CSS variables + variables Sass
+            para personalizarlo a tu marca.
+          </li>
+        </ul>
+        <p class="mb-0">
+          La gran ventaja: <em>todo</em> sigue las mismas convenciones, así que
+          aprender una parte te lleva a entender el resto.
+        </p>
+      </section>
+
+      <!-- =================================================================
+           2. Instalación
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">2. Cómo se instala</h2>
+        <p>Hay dos formas. En este proyecto usamos la segunda (npm + Sass):</p>
+
+        <h3 class="h5 mt-4">a) Vía CDN (la más rápida para probar)</h3>
+        <p class="mb-2">Pegas dos líneas en tu HTML y listo:</p>
+        <div class="demo">
+          <div class="demo__preview text-body-secondary small">
+            Sin instalación local. Útil para prototipos o demos sueltas.
+          </div>
+          <pre class="demo__code"><code>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;</code></pre>
+        </div>
+
+        <h3 class="h5 mt-4">b) Vía npm + Sass (lo que hacemos aquí)</h3>
+        <p class="mb-2">
+          Permite <strong>customizar</strong> Bootstrap (cambiar colores,
+          tipografías, etc.) compilando Sass:
+        </p>
+        <div class="demo">
+          <div class="demo__preview text-body-secondary small">
+            Necesita un bundler (Vite en nuestro caso). Es lo estándar en
+            proyectos reales porque permite tree-shaking y theming.
+          </div>
+          <pre class="demo__code"><code>npm install bootstrap @popperjs/core sass</code></pre>
+        </div>
+        <p class="mb-0 small text-body-secondary">
+          <code>@popperjs/core</code> es necesario para tooltips, dropdowns y
+          popovers. <code>sass</code> es el compilador que usa Vite.
+        </p>
+      </section>
+
+      <!-- =================================================================
+           3. El contenedor
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">3. El contenedor</h2>
+        <p>
+          Casi todo el contenido va dentro de un <code>.container</code>. Hace
+          tres cosas: centra el contenido, le pone un <code>max-width</code>
+          según el breakpoint, y añade padding horizontal.
+        </p>
+
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="container bg-primary-subtle border border-primary-subtle rounded p-3 mb-2">
+              <code>.container</code> — ancho fijo según breakpoint
+            </div>
+            <div class="container-fluid bg-success-subtle border border-success-subtle rounded p-3 mb-2">
+              <code>.container-fluid</code> — siempre 100% de ancho
+            </div>
+            <div class="container-md bg-warning-subtle border border-warning-subtle rounded p-3">
+              <code>.container-md</code> — 100% hasta <code>md</code>, fijo a partir de ahí
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="container bg-primary-subtle border border-primary-subtle rounded p-3 mb-2"&gt;
+  .container — ancho fijo según breakpoint
+&lt;/div&gt;
+&lt;div class="container-fluid bg-success-subtle border border-success-subtle rounded p-3 mb-2"&gt;
+  .container-fluid — siempre 100% de ancho
+&lt;/div&gt;
+&lt;div class="container-md bg-warning-subtle border border-warning-subtle rounded p-3"&gt;
+  .container-md — 100% hasta md, fijo a partir de ahí
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. Mobile-first
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">4. Mobile-first</h2>
+        <p>
+          Bootstrap está diseñado <strong>mobile-first</strong>: los estilos
+          base se aplican siempre (incluido móvil), y luego usas prefijos de
+          breakpoint para <em>añadir</em> reglas a partir de un ancho concreto.
+        </p>
+        <div class="alert alert-info">
+          La clase <code>col-md-6</code> <strong>NO</strong> significa
+          "6 columnas en pantallas medianas". Significa
+          <strong>"6 columnas a partir de <code>md</code> hacia arriba"</strong>.
+          En móvil (por debajo de <code>md</code>) será ancho completo por defecto.
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5. Breakpoints
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">5. Breakpoints</h2>
+        <p>
+          Bootstrap define 6 breakpoints. Solo 5 tienen prefijo en las clases,
+          porque el de móvil es el default y no necesita prefijo:
+        </p>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead>
+              <tr>
+                <th>Breakpoint</th>
+                <th>Prefijo</th>
+                <th>Se activa desde</th>
+                <th>Ejemplo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Extra small (móvil)</td>
+                <td><em>ninguno</em></td>
+                <td>0px (default)</td>
+                <td><code>col-12</code></td>
+              </tr>
+              <tr>
+                <td>Small</td>
+                <td><code>sm</code></td>
+                <td>≥ 576px</td>
+                <td><code>col-sm-6</code></td>
+              </tr>
+              <tr>
+                <td>Medium</td>
+                <td><code>md</code></td>
+                <td>≥ 768px</td>
+                <td><code>col-md-4</code></td>
+              </tr>
+              <tr>
+                <td>Large</td>
+                <td><code>lg</code></td>
+                <td>≥ 992px</td>
+                <td><code>col-lg-3</code></td>
+              </tr>
+              <tr>
+                <td>Extra large</td>
+                <td><code>xl</code></td>
+                <td>≥ 1200px</td>
+                <td><code>col-xl-2</code></td>
+              </tr>
+              <tr>
+                <td>Extra extra large</td>
+                <td><code>xxl</code></td>
+                <td>≥ 1400px</td>
+                <td><code>col-xxl-1</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mb-0">
+          <strong>Truco:</strong> el prefijo indica <em>desde qué ancho hacia
+          arriba</em> se aplica. Por eso "mobile" no tiene prefijo: es "desde
+          0px hacia arriba", es decir, siempre.
+        </p>
+      </section>
+
+      <!-- =================================================================
+           6. Demo combinando todo
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">6. Demo en vivo</h2>
+        <p>Redimensiona la ventana y observa cómo cambia el layout:</p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row g-3">
+              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="grid-cell">Caja 1</div>
+              </div>
+              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="grid-cell">Caja 2</div>
+              </div>
+              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="grid-cell">Caja 3</div>
+              </div>
+              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="grid-cell">Caja 4</div>
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="row g-3"&gt;
+  &lt;div class="col-12 col-sm-6 col-md-4 col-lg-3"&gt;
+    &lt;div class="caja"&gt;Caja 1&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-12 col-sm-6 col-md-4 col-lg-3"&gt;
+    &lt;div class="caja"&gt;Caja 2&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-12 col-sm-6 col-md-4 col-lg-3"&gt;
+    &lt;div class="caja"&gt;Caja 3&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-12 col-sm-6 col-md-4 col-lg-3"&gt;
+    &lt;div class="caja"&gt;Caja 4&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- .caja es una clase tuya con estilos propios (padding, fondo, borde, etc.) --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           7. Anatomía de un HTML con Bootstrap
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">7. Anatomía mínima de una página con Bootstrap</h2>
+        <p>
+          Esto es el esqueleto que necesitas si arrancas un proyecto vacío
+          desde cero (vía CDN). Funciona pegándolo tal cual en un
+          <code>index.html</code>.
+        </p>
+        <div class="demo">
+          <div class="demo__preview text-body-secondary small">
+            Cabecera con <code>charset</code> y <code>viewport</code>, CSS de
+            Bootstrap antes de cerrar <code>&lt;/head&gt;</code>, JS al final
+            del <code>&lt;body&gt;</code>.
+          </div>
+          <pre class="demo__code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Mi página&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main class="container py-5"&gt;
+      &lt;h1&gt;Hola Bootstrap&lt;/h1&gt;
+      &lt;p class="lead"&gt;Esto ya tiene los estilos base.&lt;/p&gt;
+    &lt;/main&gt;
+
+    &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+        <p class="mb-0 small text-body-secondary">
+          El JS va con <code>bundle</code> en el nombre: ese paquete ya
+          incluye Popper, que necesitan tooltips, dropdowns y popovers.
+        </p>
+      </section>
+
+      <!-- =================================================================
+           8. Qué se carga cuando importas Bootstrap
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">8. Las 4 capas de Bootstrap</h2>
+        <p>
+          Cuando importas Bootstrap, no es "una sola cosa". Internamente
+          carga 4 capas en este orden, y conviene saberlas porque son la
+          razón de algunos comportamientos que parecen mágicos:
+        </p>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100">
+              <div class="card-body">
+                <span class="chip mb-2">1</span>
+                <h3 class="h6 mb-2">Reboot</h3>
+                <p class="small mb-0 text-body-secondary">
+                  Reset moderno: normaliza márgenes de <code>h*</code>,
+                  <code>p</code>, listas, formularios, tablas. Por eso
+                  todo se ve "limpio" sin tocar nada.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100">
+              <div class="card-body">
+                <span class="chip chip--peach mb-2">2</span>
+                <h3 class="h6 mb-2">Layout</h3>
+                <p class="small mb-0 text-body-secondary">
+                  <code>.container</code>, <code>.row</code>,
+                  <code>.col-*</code>. La rejilla y los contenedores.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100">
+              <div class="card-body">
+                <span class="chip chip--mint mb-2">3</span>
+                <h3 class="h6 mb-2">Componentes</h3>
+                <p class="small mb-0 text-body-secondary">
+                  Botones, cards, navbars, modales, alerts, etc. Cada uno
+                  con sus clases y variantes.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100">
+              <div class="card-body">
+                <span class="chip chip--sky mb-2">4</span>
+                <h3 class="h6 mb-2">Utilidades</h3>
+                <p class="small mb-0 text-body-secondary">
+                  <code>mt-3</code>, <code>d-flex</code>,
+                  <code>text-center</code>... Clases atómicas para
+                  ajustar sin escribir CSS propio.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="mb-0">
+          <strong>Regla práctica:</strong> primero usa el componente que ya
+          existe, luego ajústalo con utilidades, y solo si nada encaja
+          escribes CSS propio.
+        </p>
+      </section>
+
+      <!-- =================================================================
+           9. CSS variables vs Sass
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">9. CSS variables vs Sass (cuál usar)</h2>
+        <p>
+          Bootstrap 5 expone sus colores y tamaños como <strong>CSS variables</strong>
+          (prefijo <code>--bs-*</code>) que puedes leer y sobrescribir desde
+          CSS normal:
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="p-3 rounded text-white" style="background: var(--bs-primary);">
+              Este fondo usa <code class="text-white">var(--bs-primary)</code>.
+            </div>
+          </div>
+          <pre class="demo__code"><code>.mi-elemento {
+  background: var(--bs-primary);
+  color: var(--bs-body-color);
+  border-radius: var(--bs-border-radius);
+}</code></pre>
+        </div>
+        <p class="mb-2">
+          Pero hay cosas que <strong>solo se pueden cambiar antes de compilar
+          Bootstrap</strong> (con Sass): añadir colores nuevos al sistema,
+          modificar breakpoints, cambiar la escala de espaciado. Para eso usas
+          variables Sass como <code>$primary</code> o <code>$font-family-base</code>
+          antes del <code>@import</code> de Bootstrap. Lo vemos a fondo en el
+          bloque 07.
+        </p>
+        <p class="mb-0 small text-body-secondary">
+          Lo que tienes que recordar: cosa pequeña y dinámica → CSS variable.
+          Cambio estructural del sistema → Sass.
+        </p>
+      </section>
+
+      <!-- =================================================================
+           10. Helpers que conviene saber desde ya
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">10. Helpers que vas a usar todo el rato</h2>
+        <p>
+          Cuatro utilidades que aparecen en cualquier página y conviene
+          identificar desde el primer día:
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <p class="small text-body-secondary mb-1"><code>.container</code> + <code>.py-5</code>: contenido centrado con padding vertical generoso</p>
+            <div class="border rounded p-2 mb-3 bg-body-tertiary">
+              <div class="container py-3 bg-body rounded border">
+                <span class="text-body-secondary small">contenido del container</span>
+              </div>
+            </div>
+
+            <p class="small text-body-secondary mb-1"><code>.d-flex</code> + <code>.gap-2</code>: caja flex con separación entre hijos</p>
+            <div class="d-flex gap-2 mb-3">
+              <span class="grid-cell mb-0">hijo</span>
+              <span class="grid-cell mb-0">hijo</span>
+              <span class="grid-cell mb-0">hijo</span>
+            </div>
+
+            <p class="small text-body-secondary mb-1"><code>.text-center</code> + <code>.fw-bold</code>: texto centrado en negrita</p>
+            <p class="text-center fw-bold mb-3">Aquí va un titular</p>
+
+            <p class="small text-body-secondary mb-1"><code>.shadow-sm</code> + <code>.rounded-3</code>: caja con sombra suave y bordes redondeados</p>
+            <div class="shadow-sm rounded-3 p-3 bg-body">Una caja sutil pero con presencia.</div>
+          </div>
+          <pre class="demo__code"><code>&lt;main class="container py-5"&gt;
+  contenido del container
+&lt;/main&gt;
+
+&lt;div class="d-flex gap-2"&gt;
+  &lt;span&gt;hijo&lt;/span&gt;
+  &lt;span&gt;hijo&lt;/span&gt;
+  &lt;span&gt;hijo&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;p class="text-center fw-bold"&gt;Aquí va un titular&lt;/p&gt;
+
+&lt;div class="shadow-sm rounded-3 p-3 bg-body"&gt;
+  Una caja sutil pero con presencia.
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           11. Errores típicos de principiante
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">11. Errores típicos al empezar</h2>
+        <p>
+          Cosas con las que casi todo el mundo se da el primer golpe.
+          Si reconoces alguna, ya te ahorras varias horas:
+        </p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="card h-100 border-danger-subtle">
+              <div class="card-body">
+                <h3 class="h6 text-danger-emphasis mb-2">❌ Pensar que <code>col-md-6</code> aplica solo en tablet</h3>
+                <p class="small mb-0">
+                  Aplica desde tablet <em>hacia arriba</em>. En desktop también
+                  sigue siendo <code>col-md-6</code> a no ser que pongas otra
+                  clase para breakpoints mayores.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card h-100 border-danger-subtle">
+              <div class="card-body">
+                <h3 class="h6 text-danger-emphasis mb-2">❌ Olvidar <code>row</code> alrededor de <code>col-*</code></h3>
+                <p class="small mb-0">
+                  Sin <code>.row</code>, los <code>.col-*</code> no se
+                  comportan como columnas. Si una columna ocupa todo el
+                  ancho o se sale por la derecha, mira si falta el row.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card h-100 border-danger-subtle">
+              <div class="card-body">
+                <h3 class="h6 text-danger-emphasis mb-2">❌ Cargar el CSS pero no el JS (o al revés)</h3>
+                <p class="small mb-0">
+                  Modales, dropdowns, tabs y demás necesitan <strong>los dos</strong>.
+                  Si tu modal no abre pero los estilos están, te falta el
+                  <code>bootstrap.bundle.min.js</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card h-100 border-danger-subtle">
+              <div class="card-body">
+                <h3 class="h6 text-danger-emphasis mb-2">❌ Olvidar el meta <code>viewport</code></h3>
+                <p class="small mb-0">
+                  Sin él, en móvil el navegador renderiza a 980px y luego hace
+                  zoom-out. Bootstrap parece "no responsive" cuando en
+                  realidad le falta esa línea en el <code>&lt;head&gt;</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card h-100 border-danger-subtle">
+              <div class="card-body">
+                <h3 class="h6 text-danger-emphasis mb-2">❌ Sobrescribir clases con <code>!important</code></h3>
+                <p class="small mb-0">
+                  Casi nunca hace falta. Si una utilidad no se aplica,
+                  normalmente es problema de especificidad o de orden de
+                  carga del CSS, no de fuerza.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card h-100 border-danger-subtle">
+              <div class="card-body">
+                <h3 class="h6 text-danger-emphasis mb-2">❌ Mezclar Bootstrap 4 y 5</h3>
+                <p class="small mb-0">
+                  Bootstrap 5 cambió cosas: <code>ml-*/mr-*</code> pasaron a
+                  <code>ms-*/me-*</code>, <code>data-toggle</code> pasó a
+                  <code>data-bs-toggle</code>. Snippets viejos de Stack
+                  Overflow pueden no funcionar.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           12. Mini-glosario
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">12. Mini-glosario</h2>
+        <p>Términos que se repiten en toda la doc oficial:</p>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr><th>Término</th><th>Qué es</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Utility</strong></td>
+                <td>Clase atómica de un solo efecto. <code>mt-3</code>, <code>text-center</code>, <code>d-none</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Component</strong></td>
+                <td>Bloque más complejo que junta varios estilos. <code>card</code>, <code>modal</code>, <code>navbar</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Breakpoint</strong></td>
+                <td>Punto de corte de ancho de pantalla donde cambia el layout. <code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code>, <code>xxl</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Gutter</strong></td>
+                <td>Separación entre columnas dentro de un <code>.row</code>. Se controla con <code>g-*</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Reboot</strong></td>
+                <td>El "reset CSS" que aplica Bootstrap por debajo a los elementos HTML por defecto.</td>
+              </tr>
+              <tr>
+                <td><strong>Theming</strong></td>
+                <td>Personalizar Bootstrap (colores, fuentes, radios) sin tocar el código original.</td>
+              </tr>
+              <tr>
+                <td><strong>data-bs-*</strong></td>
+                <td>Atributos que activan comportamiento JS sin que tú escribas JS. Ej.: <code>data-bs-toggle="modal"</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-top py-4 mt-5">
+      <div class="container footer-strong d-flex justify-content-between align-items-center small">
+        <span>Bootstrap 5 — bloque 01</span>
+        <a href="/02-layout/">Siguiente: 02 · Layout →</a>
+      </div>
+    </footer>
+  </body>
+</html>

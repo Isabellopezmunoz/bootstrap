@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>06 · Formularios — Bootstrap 5</title>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/">← Bootstrap 5</a>
+        <span class="navbar-text">06 · Formularios</span>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <header class="mb-5">
+        <p class="text-uppercase text-body-secondary small mb-1">Bloque 06</p>
+        <h1 class="display-5 mb-2">Formularios</h1>
+        <p class="lead text-body-secondary mb-0">
+          Inputs, selects, checkboxes, radios, switches, floating labels,
+          input-group, sizing, disabled, readonly y validación.
+        </p>
+      </header>
+
+      <!-- =================================================================
+           1. Input básico
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">1. Input básico</h2>
+        <p>
+          Patrón: <code>&lt;label&gt;</code> + <code>&lt;input class="form-control"&gt;</code>.
+          Para texto de ayuda usa <code>form-text</code>.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="mb-3">
+              <label for="emailInput" class="form-label">Email</label>
+              <input type="email" id="emailInput" class="form-control" placeholder="nombre@ejemplo.com">
+              <div class="form-text">Nunca compartiremos tu email.</div>
+            </div>
+            <div class="mb-0">
+              <label for="passInput" class="form-label">Contraseña</label>
+              <input type="password" id="passInput" class="form-control">
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="mb-3"&gt;
+  &lt;label for="email" class="form-label"&gt;Email&lt;/label&gt;
+  &lt;input type="email" id="email" class="form-control" placeholder="nombre@ejemplo.com"&gt;
+  &lt;div class="form-text"&gt;Nunca compartiremos tu email.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="mb-3"&gt;
+  &lt;label for="password" class="form-label"&gt;Contraseña&lt;/label&gt;
+  &lt;input type="password" id="password" class="form-control"&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           2. Sizing y estados
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">2. Tamaños y estados</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <input class="form-control form-control-sm mb-2" placeholder="form-control-sm">
+            <input class="form-control mb-2" placeholder="normal">
+            <input class="form-control form-control-lg mb-3" placeholder="form-control-lg">
+
+            <input class="form-control mb-2" placeholder="disabled" disabled>
+            <input class="form-control mb-0" placeholder="readonly" value="No se puede editar" readonly>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Tres tamaños --&gt;
+&lt;input class="form-control form-control-sm" placeholder="form-control-sm"&gt;
+&lt;input class="form-control" placeholder="normal"&gt;
+&lt;input class="form-control form-control-lg" placeholder="form-control-lg"&gt;
+
+&lt;!-- Estados --&gt;
+&lt;input class="form-control" placeholder="disabled" disabled&gt;
+&lt;input class="form-control" value="No se puede editar" readonly&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3. Select y textarea
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">3. Select y textarea</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="mb-3">
+              <label for="paisSelect" class="form-label">País</label>
+              <select id="paisSelect" class="form-select">
+                <option selected>Elige un país...</option>
+                <option>España</option>
+                <option>Portugal</option>
+                <option>Francia</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="multi" class="form-label">Multi-select</label>
+              <select id="multi" class="form-select" multiple size="3">
+                <option>Opción 1</option>
+                <option>Opción 2</option>
+                <option>Opción 3</option>
+                <option>Opción 4</option>
+              </select>
+            </div>
+            <div class="mb-0">
+              <label for="msg" class="form-label">Mensaje</label>
+              <textarea id="msg" class="form-control" rows="3" placeholder="Cuéntanos..."></textarea>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Select normal --&gt;
+&lt;div class="mb-3"&gt;
+  &lt;label for="pais" class="form-label"&gt;País&lt;/label&gt;
+  &lt;select id="pais" class="form-select"&gt;
+    &lt;option selected&gt;Elige un país...&lt;/option&gt;
+    &lt;option&gt;España&lt;/option&gt;
+    &lt;option&gt;Portugal&lt;/option&gt;
+    &lt;option&gt;Francia&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+
+&lt;!-- Multi-select (varias opciones a la vez) --&gt;
+&lt;div class="mb-3"&gt;
+  &lt;label for="multi" class="form-label"&gt;Multi-select&lt;/label&gt;
+  &lt;select id="multi" class="form-select" multiple size="3"&gt;
+    &lt;option&gt;Opción 1&lt;/option&gt;
+    &lt;option&gt;Opción 2&lt;/option&gt;
+    &lt;option&gt;Opción 3&lt;/option&gt;
+    &lt;option&gt;Opción 4&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+
+&lt;!-- Textarea --&gt;
+&lt;div&gt;
+  &lt;label for="msg" class="form-label"&gt;Mensaje&lt;/label&gt;
+  &lt;textarea id="msg" class="form-control" rows="3" placeholder="Cuéntanos..."&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. Checkboxes y radios
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">4. Checkboxes y radios</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="mb-3">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="c1" checked>
+                <label class="form-check-label" for="c1">Acepto los términos</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="c2">
+                <label class="form-check-label" for="c2">Recibir newsletter</label>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="plan" id="planFree" checked>
+                <label class="form-check-label" for="planFree">Plan gratuito</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="plan" id="planPro">
+                <label class="form-check-label" for="planPro">Plan Pro</label>
+              </div>
+            </div>
+
+            <p class="small text-body-secondary mb-2">Inline:</p>
+            <div class="mb-3">
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="size" id="sM" checked>
+                <label class="form-check-label" for="sM">M</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="size" id="sL">
+                <label class="form-check-label" for="sL">L</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="size" id="sXL">
+                <label class="form-check-label" for="sXL">XL</label>
+              </div>
+            </div>
+
+            <p class="small text-body-secondary mb-2">Switch (es un checkbox con clase <code>form-switch</code>):</p>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" id="sw1" checked>
+              <label class="form-check-label" for="sw1">Modo oscuro</label>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Checkboxes --&gt;
+&lt;div class="form-check"&gt;
+  &lt;input class="form-check-input" type="checkbox" id="c1" checked&gt;
+  &lt;label class="form-check-label" for="c1"&gt;Acepto los términos&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="form-check"&gt;
+  &lt;input class="form-check-input" type="checkbox" id="c2"&gt;
+  &lt;label class="form-check-label" for="c2"&gt;Recibir newsletter&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;!-- Radios (mismo name para que sean mutuamente excluyentes) --&gt;
+&lt;div class="form-check"&gt;
+  &lt;input class="form-check-input" type="radio" name="plan" id="planFree" checked&gt;
+  &lt;label class="form-check-label" for="planFree"&gt;Plan gratuito&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="form-check"&gt;
+  &lt;input class="form-check-input" type="radio" name="plan" id="planPro"&gt;
+  &lt;label class="form-check-label" for="planPro"&gt;Plan Pro&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;!-- Inline (añade .form-check-inline) --&gt;
+&lt;div class="form-check form-check-inline"&gt;
+  &lt;input class="form-check-input" type="radio" name="size" id="sM" checked&gt;
+  &lt;label class="form-check-label" for="sM"&gt;M&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="form-check form-check-inline"&gt;
+  &lt;input class="form-check-input" type="radio" name="size" id="sL"&gt;
+  &lt;label class="form-check-label" for="sL"&gt;L&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="form-check form-check-inline"&gt;
+  &lt;input class="form-check-input" type="radio" name="size" id="sXL"&gt;
+  &lt;label class="form-check-label" for="sXL"&gt;XL&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;!-- Switch (es un checkbox con clase .form-switch) --&gt;
+&lt;div class="form-check form-switch"&gt;
+  &lt;input class="form-check-input" type="checkbox" id="sw1" checked&gt;
+  &lt;label class="form-check-label" for="sw1"&gt;Modo oscuro&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5. Floating labels
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">5. Floating labels</h2>
+        <p>
+          La label flota dentro del input y se desplaza arriba al enfocar.
+          Requiere <code>placeholder</code> (aunque sea vacío).
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="form-floating mb-3">
+              <input type="email" class="form-control" id="fl1" placeholder="x">
+              <label for="fl1">Email</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input type="password" class="form-control" id="fl2" placeholder="x">
+              <label for="fl2">Contraseña</label>
+            </div>
+            <div class="form-floating mb-0">
+              <select class="form-select" id="fl3">
+                <option>Uno</option>
+                <option>Dos</option>
+              </select>
+              <label for="fl3">Elige una opción</label>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Input con label flotante --&gt;
+&lt;div class="form-floating mb-3"&gt;
+  &lt;input type="email" class="form-control" id="email" placeholder="x"&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;div class="form-floating mb-3"&gt;
+  &lt;input type="password" class="form-control" id="password" placeholder="x"&gt;
+  &lt;label for="password"&gt;Contraseña&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;!-- También funciona con select --&gt;
+&lt;div class="form-floating"&gt;
+  &lt;select class="form-select" id="opcion"&gt;
+    &lt;option&gt;Uno&lt;/option&gt;
+    &lt;option&gt;Dos&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;label for="opcion"&gt;Elige una opción&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;!-- IMPORTANTE: el placeholder es obligatorio aunque esté vacío --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           6. Input group
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">6. Input group</h2>
+        <p>Para añadir iconos, prefijos, sufijos o botones a un input.</p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="input-group mb-3">
+              <span class="input-group-text">@</span>
+              <input class="form-control" placeholder="usuario">
+            </div>
+            <div class="input-group mb-3">
+              <input class="form-control" placeholder="Precio">
+              <span class="input-group-text">€</span>
+              <span class="input-group-text">.00</span>
+            </div>
+            <div class="input-group mb-3">
+              <input class="form-control" placeholder="Buscar...">
+              <button class="btn btn-primary">Buscar</button>
+            </div>
+            <div class="input-group mb-0">
+              <span class="input-group-text">https://</span>
+              <input class="form-control" placeholder="dominio">
+              <span class="input-group-text">.com</span>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Prefijo con @ --&gt;
+&lt;div class="input-group mb-3"&gt;
+  &lt;span class="input-group-text"&gt;@&lt;/span&gt;
+  &lt;input class="form-control" placeholder="usuario"&gt;
+&lt;/div&gt;
+
+&lt;!-- Dos sufijos (€ y .00) --&gt;
+&lt;div class="input-group mb-3"&gt;
+  &lt;input class="form-control" placeholder="Precio"&gt;
+  &lt;span class="input-group-text"&gt;€&lt;/span&gt;
+  &lt;span class="input-group-text"&gt;.00&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Input + botón --&gt;
+&lt;div class="input-group mb-3"&gt;
+  &lt;input class="form-control" placeholder="Buscar..."&gt;
+  &lt;button class="btn btn-primary"&gt;Buscar&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- Prefijo y sufijo a la vez --&gt;
+&lt;div class="input-group"&gt;
+  &lt;span class="input-group-text"&gt;https://&lt;/span&gt;
+  &lt;input class="form-control" placeholder="dominio"&gt;
+  &lt;span class="input-group-text"&gt;.com&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           7. Range
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">7. Range (slider)</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <label for="r1" class="form-label">Valor: <span id="rangeValue">50</span></label>
+            <input type="range" class="form-range" id="r1" min="0" max="100" value="50"
+                   oninput="document.getElementById('rangeValue').textContent = this.value">
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Range con valor dinámico mostrado al lado --&gt;
+&lt;label for="r1" class="form-label"&gt;Valor: &lt;span id="rangeValue"&gt;50&lt;/span&gt;&lt;/label&gt;
+&lt;input type="range" class="form-range" id="r1" min="0" max="100" value="50"
+       oninput="document.getElementById('rangeValue').textContent = this.value"&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           8. Validación
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">8. Validación</h2>
+        <p>
+          Bootstrap usa la validación nativa del navegador. Aplicas la clase
+          <code>was-validated</code> al formulario al enviar, y los inputs
+          inválidos se marcan en rojo. Para mostrar mensajes propios usa
+          <code>invalid-feedback</code> / <code>valid-feedback</code>.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <form class="needs-validation" novalidate id="formDemo">
+              <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="nombre" required>
+                <div class="invalid-feedback">Pon tu nombre.</div>
+                <div class="valid-feedback">¡Bien!</div>
+              </div>
+              <div class="mb-3">
+                <label for="emailV" class="form-label">Email</label>
+                <input type="email" class="form-control" id="emailV" required>
+                <div class="invalid-feedback">Email no válido.</div>
+              </div>
+              <div class="mb-3 form-check">
+                <input class="form-check-input" type="checkbox" id="terms" required>
+                <label class="form-check-label" for="terms">Acepto los términos</label>
+                <div class="invalid-feedback">Tienes que aceptar para continuar.</div>
+              </div>
+              <button class="btn btn-primary" type="submit">Enviar</button>
+            </form>
+
+            <script type="module">
+              document.getElementById('formDemo').addEventListener('submit', (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                event.currentTarget.classList.add('was-validated');
+              });
+            </script>
+          </div>
+          <pre class="demo__code"><code>&lt;form class="needs-validation" novalidate id="formDemo"&gt;
+  &lt;!-- Campo de texto requerido --&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;label for="nombre" class="form-label"&gt;Nombre&lt;/label&gt;
+    &lt;input type="text" class="form-control" id="nombre" required&gt;
+    &lt;div class="invalid-feedback"&gt;Pon tu nombre.&lt;/div&gt;
+    &lt;div class="valid-feedback"&gt;¡Bien!&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Email (HTML5 valida el formato automáticamente) --&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;label for="email" class="form-label"&gt;Email&lt;/label&gt;
+    &lt;input type="email" class="form-control" id="email" required&gt;
+    &lt;div class="invalid-feedback"&gt;Email no válido.&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Checkbox obligatorio --&gt;
+  &lt;div class="mb-3 form-check"&gt;
+    &lt;input class="form-check-input" type="checkbox" id="terms" required&gt;
+    &lt;label class="form-check-label" for="terms"&gt;Acepto los términos&lt;/label&gt;
+    &lt;div class="invalid-feedback"&gt;Tienes que aceptar para continuar.&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;button class="btn btn-primary" type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+
+// JS: al enviar, marcamos el form como validado
+document.getElementById('formDemo').addEventListener('submit', (event) =&gt; {
+  event.preventDefault();
+  event.stopPropagation();
+  event.currentTarget.classList.add('was-validated');
+});
+
+&lt;!-- Forzar estado manualmente: añade .is-valid o .is-invalid al input --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           9. Layout de formulario completo
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">9. Formulario completo (layout con grid)</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <form>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="firstName" class="form-label">Nombre</label>
+                  <input class="form-control" id="firstName">
+                </div>
+                <div class="col-md-6">
+                  <label for="lastName" class="form-label">Apellidos</label>
+                  <input class="form-control" id="lastName">
+                </div>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-8">
+                  <label for="addr" class="form-label">Dirección</label>
+                  <input class="form-control" id="addr">
+                </div>
+                <div class="col-md-4">
+                  <label for="cp" class="form-label">CP</label>
+                  <input class="form-control" id="cp">
+                </div>
+              </div>
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="newsletter">
+                <label class="form-check-label" for="newsletter">Quiero recibir novedades</label>
+              </div>
+              <button class="btn btn-primary" type="button">Crear cuenta</button>
+            </form>
+          </div>
+          <pre class="demo__code"><code>&lt;form&gt;
+  &lt;!-- Fila 1: nombre y apellidos (mitad y mitad desde md) --&gt;
+  &lt;div class="row g-3 mb-3"&gt;
+    &lt;div class="col-md-6"&gt;
+      &lt;label for="firstName" class="form-label"&gt;Nombre&lt;/label&gt;
+      &lt;input class="form-control" id="firstName"&gt;
+    &lt;/div&gt;
+    &lt;div class="col-md-6"&gt;
+      &lt;label for="lastName" class="form-label"&gt;Apellidos&lt;/label&gt;
+      &lt;input class="form-control" id="lastName"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Fila 2: dirección 8/12, CP 4/12 --&gt;
+  &lt;div class="row g-3 mb-3"&gt;
+    &lt;div class="col-md-8"&gt;
+      &lt;label for="addr" class="form-label"&gt;Dirección&lt;/label&gt;
+      &lt;input class="form-control" id="addr"&gt;
+    &lt;/div&gt;
+    &lt;div class="col-md-4"&gt;
+      &lt;label for="cp" class="form-label"&gt;CP&lt;/label&gt;
+      &lt;input class="form-control" id="cp"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Checkbox + botón --&gt;
+  &lt;div class="mb-3 form-check"&gt;
+    &lt;input type="checkbox" class="form-check-input" id="newsletter"&gt;
+    &lt;label class="form-check-label" for="newsletter"&gt;Quiero recibir novedades&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;button class="btn btn-primary" type="submit"&gt;Crear cuenta&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-top py-4 mt-5">
+      <div class="container footer-strong d-flex justify-content-between align-items-center small">
+        <a href="/05-componentes-js/">← Anterior: 05 · Componentes JS</a>
+        <a href="/07-theming/">Siguiente: 07 · Theming →</a>
+      </div>
+    </footer>
+  </body>
+</html>

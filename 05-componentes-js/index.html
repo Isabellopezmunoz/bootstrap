@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>05 · Componentes JS — Bootstrap 5</title>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/">← Bootstrap 5</a>
+        <span class="navbar-text">05 · Componentes JS</span>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <header class="mb-5">
+        <p class="text-uppercase text-body-secondary small mb-1">Bloque 05</p>
+        <h1 class="display-5 mb-2">Componentes con JS</h1>
+        <p class="lead text-body-secondary mb-0">
+          Componentes que necesitan el JS de Bootstrap: modal, dropdown,
+          offcanvas, collapse, accordion, tooltip, popover, toast, carousel
+          y tabs. Casi todos se activan vía atributos
+          <code>data-bs-*</code>, sin escribir JS.
+        </p>
+      </header>
+
+      <div class="alert alert-info">
+        <strong>Importante:</strong> tooltips y popovers son los únicos que
+        necesitan activarse por código. Ya lo hacemos en
+        <code>src/js/main.js</code> con un selector
+        <code>[data-bs-toggle="tooltip"]</code>.
+      </div>
+
+      <!-- =================================================================
+           1. Modal
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">1. Modal</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalDemo">
+              Abrir modal
+            </button>
+
+            <div class="modal fade" id="modalDemo" tabindex="-1">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title">Título del modal</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                  </div>
+                  <div class="modal-body">
+                    <p class="mb-0">Aquí va el contenido. Puedes meter formularios, texto, lo que sea.</p>
+                  </div>
+                  <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button class="btn btn-primary">Guardar cambios</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;button data-bs-toggle="modal" data-bs-target="#modalDemo"&gt;Abrir&lt;/button&gt;
+
+&lt;div class="modal fade" id="modalDemo" tabindex="-1"&gt;
+  &lt;div class="modal-dialog"&gt;
+    &lt;div class="modal-content"&gt;
+      &lt;div class="modal-header"&gt;
+        &lt;h5 class="modal-title"&gt;Título&lt;/h5&gt;
+        &lt;button class="btn-close" data-bs-dismiss="modal"&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class="modal-body"&gt;Contenido&lt;/div&gt;
+      &lt;div class="modal-footer"&gt;
+        &lt;button class="btn btn-secondary" data-bs-dismiss="modal"&gt;Cerrar&lt;/button&gt;
+        &lt;button class="btn btn-primary"&gt;Guardar&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Variantes: modal-lg, modal-sm, modal-xl, modal-fullscreen --&gt;
+&lt;!-- Centrado vertical: añade .modal-dialog-centered a modal-dialog --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           2. Dropdown
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">2. Dropdown</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="d-flex flex-wrap gap-2">
+              <div class="dropdown">
+                <button class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown">
+                  Acciones
+                </button>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Editar</a></li>
+                  <li><a class="dropdown-item" href="#">Duplicar</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item text-danger" href="#">Eliminar</a></li>
+                </ul>
+              </div>
+
+              <div class="dropdown">
+                <button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                  Con header
+                </button>
+                <ul class="dropdown-menu">
+                  <li><h6 class="dropdown-header">Filtrar por</h6></li>
+                  <li><a class="dropdown-item" href="#">Recientes</a></li>
+                  <li><a class="dropdown-item active" href="#">Más vistos</a></li>
+                  <li><a class="dropdown-item" href="#">Favoritos</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Dropdown con separador --&gt;
+&lt;div class="dropdown"&gt;
+  &lt;button class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown"&gt;
+    Acciones
+  &lt;/button&gt;
+  &lt;ul class="dropdown-menu"&gt;
+    &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;Editar&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;Duplicar&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;hr class="dropdown-divider"&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="dropdown-item text-danger" href="#"&gt;Eliminar&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+
+&lt;!-- Dropdown con header y un item activo --&gt;
+&lt;div class="dropdown"&gt;
+  &lt;button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown"&gt;
+    Con header
+  &lt;/button&gt;
+  &lt;ul class="dropdown-menu"&gt;
+    &lt;li&gt;&lt;h6 class="dropdown-header"&gt;Filtrar por&lt;/h6&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;Recientes&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="dropdown-item active" href="#"&gt;Más vistos&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;Favoritos&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3. Offcanvas
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">3. Offcanvas (panel lateral)</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-primary" data-bs-toggle="offcanvas" data-bs-target="#offDemo">
+                Abrir panel (izquierda)
+              </button>
+              <button class="btn btn-outline-primary" data-bs-toggle="offcanvas" data-bs-target="#offDemoEnd">
+                Abrir panel (derecha)
+              </button>
+            </div>
+
+            <div class="offcanvas offcanvas-start" tabindex="-1" id="offDemo">
+              <div class="offcanvas-header">
+                <h5 class="offcanvas-title">Panel lateral</h5>
+                <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+              </div>
+              <div class="offcanvas-body">Contenido del panel. Útil para menús móviles o carritos.</div>
+            </div>
+
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offDemoEnd">
+              <div class="offcanvas-header">
+                <h5 class="offcanvas-title">Panel derecho</h5>
+                <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+              </div>
+              <div class="offcanvas-body">Posición end (derecha).</div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Botones que abren cada panel --&gt;
+&lt;button class="btn btn-primary" data-bs-toggle="offcanvas" data-bs-target="#off"&gt;
+  Abrir panel (izquierda)
+&lt;/button&gt;
+&lt;button class="btn btn-outline-primary" data-bs-toggle="offcanvas" data-bs-target="#offEnd"&gt;
+  Abrir panel (derecha)
+&lt;/button&gt;
+
+&lt;!-- Panel izquierdo --&gt;
+&lt;div class="offcanvas offcanvas-start" tabindex="-1" id="off"&gt;
+  &lt;div class="offcanvas-header"&gt;
+    &lt;h5 class="offcanvas-title"&gt;Panel lateral&lt;/h5&gt;
+    &lt;button class="btn-close" data-bs-dismiss="offcanvas"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="offcanvas-body"&gt;Contenido del panel. Útil para menús móviles o carritos.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Panel derecho (cambia offcanvas-start por offcanvas-end) --&gt;
+&lt;div class="offcanvas offcanvas-end" tabindex="-1" id="offEnd"&gt;
+  &lt;div class="offcanvas-header"&gt;
+    &lt;h5 class="offcanvas-title"&gt;Panel derecho&lt;/h5&gt;
+    &lt;button class="btn-close" data-bs-dismiss="offcanvas"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="offcanvas-body"&gt;Posición end (derecha).&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Variantes de posición: offcanvas-start | offcanvas-end | offcanvas-top | offcanvas-bottom --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. Collapse
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">4. Collapse</h2>
+        <p>Mostrar/ocultar contenido con animación. Es la base del accordion.</p>
+        <div class="demo">
+          <div class="demo__preview">
+            <button class="btn btn-primary mb-2" data-bs-toggle="collapse" data-bs-target="#collapseDemo">
+              Mostrar / ocultar
+            </button>
+            <div class="collapse" id="collapseDemo">
+              <div class="card card-body">
+                Contenido que aparece y desaparece con animación.
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;button data-bs-toggle="collapse" data-bs-target="#c"&gt;Toggle&lt;/button&gt;
+
+&lt;div class="collapse" id="c"&gt;
+  &lt;div class="card card-body"&gt;Contenido&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5. Accordion
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">5. Accordion</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="accordion" id="accDemo">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#a1">
+                    Pregunta 1
+                  </button>
+                </h3>
+                <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#accDemo">
+                  <div class="accordion-body">Respuesta 1.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a2">
+                    Pregunta 2
+                  </button>
+                </h3>
+                <div id="a2" class="accordion-collapse collapse" data-bs-parent="#accDemo">
+                  <div class="accordion-body">Respuesta 2.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="accordion" id="acc"&gt;
+  &lt;!-- Item 1 (abierto por defecto con .show en el collapse) --&gt;
+  &lt;div class="accordion-item"&gt;
+    &lt;h3 class="accordion-header"&gt;
+      &lt;button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#a1"&gt;
+        Pregunta 1
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div id="a1" class="accordion-collapse collapse show" data-bs-parent="#acc"&gt;
+      &lt;div class="accordion-body"&gt;Respuesta 1.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Item 2 (cerrado: button con .collapsed y div sin .show) --&gt;
+  &lt;div class="accordion-item"&gt;
+    &lt;h3 class="accordion-header"&gt;
+      &lt;button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a2"&gt;
+        Pregunta 2
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div id="a2" class="accordion-collapse collapse" data-bs-parent="#acc"&gt;
+      &lt;div class="accordion-body"&gt;Respuesta 2.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- data-bs-parent hace que solo uno esté abierto a la vez --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           6. Tooltip y popover
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">6. Tooltip y popover</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Tooltip arriba">
+                Tooltip top
+              </button>
+              <button class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Tooltip abajo">
+                Tooltip bottom
+              </button>
+              <button class="btn btn-primary" data-bs-toggle="popover" data-bs-title="Título del popover" data-bs-content="Contenido más largo del popover con un poco de explicación.">
+                Popover
+              </button>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Tooltip arriba (por defecto) --&gt;
+&lt;button class="btn btn-secondary"
+        data-bs-toggle="tooltip"
+        data-bs-placement="top"
+        data-bs-title="Tooltip arriba"&gt;
+  Tooltip top
+&lt;/button&gt;
+
+&lt;!-- Tooltip debajo --&gt;
+&lt;button class="btn btn-secondary"
+        data-bs-toggle="tooltip"
+        data-bs-placement="bottom"
+        data-bs-title="Tooltip abajo"&gt;
+  Tooltip bottom
+&lt;/button&gt;
+
+&lt;!-- Popover (se abre al hacer click) --&gt;
+&lt;button class="btn btn-primary"
+        data-bs-toggle="popover"
+        data-bs-title="Título del popover"
+        data-bs-content="Contenido más largo del popover con un poco de explicación."&gt;
+  Popover
+&lt;/button&gt;
+
+// IMPORTANTE: tooltips y popovers se activan por código (ya hecho en main.js):
+const tooltipElements = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+tooltipElements.forEach((element) =&gt; new bootstrap.Tooltip(element));
+
+const popoverElements = document.querySelectorAll('[data-bs-toggle="popover"]');
+popoverElements.forEach((element) =&gt; new bootstrap.Popover(element));</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           7. Toast
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">7. Toast (notificación efímera)</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <button class="btn btn-primary mb-3" id="btnToast">Mostrar toast</button>
+
+            <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+              <div id="toastDemo" class="toast" role="alert">
+                <div class="toast-header">
+                  <strong class="me-auto">Sistema</strong>
+                  <small>ahora</small>
+                  <button class="btn-close" data-bs-dismiss="toast"></button>
+                </div>
+                <div class="toast-body">Guardado correctamente ✓</div>
+              </div>
+            </div>
+
+            <script type="module">
+              import * as bootstrap from 'bootstrap';
+              document.getElementById('btnToast').addEventListener('click', () => {
+                const toastElement = document.getElementById('toastDemo');
+                bootstrap.Toast.getOrCreateInstance(toastElement).show();
+              });
+            </script>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Botón que dispara el toast --&gt;
+&lt;button class="btn btn-primary" id="btnToast"&gt;Mostrar toast&lt;/button&gt;
+
+&lt;!-- Contenedor fijo abajo-derecha para que aparezca como notificación --&gt;
+&lt;div class="toast-container position-fixed bottom-0 end-0 p-3"&gt;
+  &lt;div id="toastDemo" class="toast" role="alert"&gt;
+    &lt;div class="toast-header"&gt;
+      &lt;strong class="me-auto"&gt;Sistema&lt;/strong&gt;
+      &lt;small&gt;ahora&lt;/small&gt;
+      &lt;button class="btn-close" data-bs-dismiss="toast"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="toast-body"&gt;Guardado correctamente ✓&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+// Mostrar el toast con JS al hacer click
+document.getElementById('btnToast').addEventListener('click', () =&gt; {
+  const toastElement = document.getElementById('toastDemo');
+  bootstrap.Toast.getOrCreateInstance(toastElement).show();
+});</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           8. Carousel
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">8. Carousel</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <div id="carDemo" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-indicators">
+                <button data-bs-target="#carDemo" data-bs-slide-to="0" class="active"></button>
+                <button data-bs-target="#carDemo" data-bs-slide-to="1"></button>
+                <button data-bs-target="#carDemo" data-bs-slide-to="2"></button>
+              </div>
+              <div class="carousel-inner rounded">
+                <div class="carousel-item active">
+                  <div class="d-flex align-items-center justify-content-center bg-primary text-white" style="height: 200px;">Slide 1</div>
+                </div>
+                <div class="carousel-item">
+                  <div class="d-flex align-items-center justify-content-center bg-success text-white" style="height: 200px;">Slide 2</div>
+                </div>
+                <div class="carousel-item">
+                  <div class="d-flex align-items-center justify-content-center bg-danger text-white" style="height: 200px;">Slide 3</div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" data-bs-target="#carDemo" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button class="carousel-control-next" data-bs-target="#carDemo" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div id="car" class="carousel slide" data-bs-ride="carousel"&gt;
+  &lt;!-- Indicadores (los puntitos de abajo) --&gt;
+  &lt;div class="carousel-indicators"&gt;
+    &lt;button data-bs-target="#car" data-bs-slide-to="0" class="active"&gt;&lt;/button&gt;
+    &lt;button data-bs-target="#car" data-bs-slide-to="1"&gt;&lt;/button&gt;
+    &lt;button data-bs-target="#car" data-bs-slide-to="2"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Slides --&gt;
+  &lt;div class="carousel-inner"&gt;
+    &lt;div class="carousel-item active"&gt;Slide 1&lt;/div&gt;
+    &lt;div class="carousel-item"&gt;Slide 2&lt;/div&gt;
+    &lt;div class="carousel-item"&gt;Slide 3&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Flechas de control --&gt;
+  &lt;button class="carousel-control-prev" data-bs-target="#car" data-bs-slide="prev"&gt;
+    &lt;span class="carousel-control-prev-icon"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button class="carousel-control-next" data-bs-target="#car" data-bs-slide="next"&gt;
+    &lt;span class="carousel-control-next-icon"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           9. Tabs
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">9. Tabs / Pills</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <ul class="nav nav-tabs" role="tablist">
+              <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab1">General</button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab2">Cuenta</button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab3">Privacidad</button>
+              </li>
+            </ul>
+            <div class="tab-content border border-top-0 rounded-bottom p-3">
+              <div class="tab-pane fade show active" id="tab1">Contenido de General.</div>
+              <div class="tab-pane fade" id="tab2">Contenido de Cuenta.</div>
+              <div class="tab-pane fade" id="tab3">Contenido de Privacidad.</div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;ul class="nav nav-tabs" role="tablist"&gt;
+  &lt;li class="nav-item"&gt;
+    &lt;button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab1"&gt;General&lt;/button&gt;
+  &lt;/li&gt;
+  &lt;li class="nav-item"&gt;
+    &lt;button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab2"&gt;Cuenta&lt;/button&gt;
+  &lt;/li&gt;
+  &lt;li class="nav-item"&gt;
+    &lt;button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab3"&gt;Privacidad&lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="tab-content border border-top-0 rounded-bottom p-3"&gt;
+  &lt;div class="tab-pane fade show active" id="tab1"&gt;Contenido de General.&lt;/div&gt;
+  &lt;div class="tab-pane fade" id="tab2"&gt;Contenido de Cuenta.&lt;/div&gt;
+  &lt;div class="tab-pane fade" id="tab3"&gt;Contenido de Privacidad.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Variante "pills": cambia .nav-tabs por .nav-pills --&gt;</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-top py-4 mt-5">
+      <div class="container footer-strong d-flex justify-content-between align-items-center small">
+        <a href="/04-componentes-css/">← Anterior: 04 · Componentes CSS</a>
+        <a href="/06-formularios/">Siguiente: 06 · Formularios →</a>
+      </div>
+    </footer>
+  </body>
+</html>

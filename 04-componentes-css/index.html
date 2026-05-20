@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>04 · Componentes CSS — Bootstrap 5</title>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/">← Bootstrap 5</a>
+        <span class="navbar-text">04 · Componentes CSS</span>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <header class="mb-5">
+        <p class="text-uppercase text-body-secondary small mb-1">Bloque 04</p>
+        <h1 class="display-5 mb-2">Componentes CSS (sin JS)</h1>
+        <p class="lead text-body-secondary mb-0">
+          Componentes que funcionan solo con HTML + CSS: botones, badges,
+          alerts, cards, navbar, breadcrumb, list-group, pagination,
+          progress y spinners.
+        </p>
+      </header>
+
+      <!-- =================================================================
+           1. Botones
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">1. Botones</h2>
+        <p>
+          La base es <code>.btn</code> + un color: <code>.btn-primary</code>,
+          <code>.btn-danger</code>... Para versión "vacía" (solo borde),
+          añade <code>-outline</code>.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <button class="btn btn-primary">Primary</button>
+              <button class="btn btn-secondary">Secondary</button>
+              <button class="btn btn-success">Success</button>
+              <button class="btn btn-danger">Danger</button>
+              <button class="btn btn-warning">Warning</button>
+              <button class="btn btn-info">Info</button>
+              <button class="btn btn-light">Light</button>
+              <button class="btn btn-dark">Dark</button>
+              <button class="btn btn-link">Link</button>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <button class="btn btn-outline-primary">Primary</button>
+              <button class="btn btn-outline-secondary">Secondary</button>
+              <button class="btn btn-outline-success">Success</button>
+              <button class="btn btn-outline-danger">Danger</button>
+            </div>
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+              <button class="btn btn-primary btn-sm">btn-sm</button>
+              <button class="btn btn-primary">normal</button>
+              <button class="btn btn-primary btn-lg">btn-lg</button>
+              <button class="btn btn-primary" disabled>disabled</button>
+            </div>
+            <div class="d-grid gap-2">
+              <button class="btn btn-primary">Botón block (d-grid)</button>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Botones rellenos --&gt;
+&lt;button class="btn btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn-success"&gt;Success&lt;/button&gt;
+&lt;button class="btn btn-danger"&gt;Danger&lt;/button&gt;
+&lt;button class="btn btn-warning"&gt;Warning&lt;/button&gt;
+&lt;button class="btn btn-info"&gt;Info&lt;/button&gt;
+&lt;button class="btn btn-light"&gt;Light&lt;/button&gt;
+&lt;button class="btn btn-dark"&gt;Dark&lt;/button&gt;
+&lt;button class="btn btn-link"&gt;Link&lt;/button&gt;
+
+&lt;!-- Botones outline (solo borde) --&gt;
+&lt;button class="btn btn-outline-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-outline-secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn-outline-success"&gt;Success&lt;/button&gt;
+&lt;button class="btn btn-outline-danger"&gt;Danger&lt;/button&gt;
+
+&lt;!-- Tamaños y disabled --&gt;
+&lt;button class="btn btn-primary btn-sm"&gt;btn-sm&lt;/button&gt;
+&lt;button class="btn btn-primary"&gt;normal&lt;/button&gt;
+&lt;button class="btn btn-primary btn-lg"&gt;btn-lg&lt;/button&gt;
+&lt;button class="btn btn-primary" disabled&gt;disabled&lt;/button&gt;
+
+&lt;!-- Botón a ancho completo --&gt;
+&lt;div class="d-grid"&gt;
+  &lt;button class="btn btn-primary"&gt;Botón block (d-grid)&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           2. Badges
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">2. Badges</h2>
+        <p>Etiquetas pequeñas para contadores, estados, tags.</p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+              <span class="badge text-bg-primary">Primary</span>
+              <span class="badge text-bg-success">Success</span>
+              <span class="badge text-bg-danger">Danger</span>
+              <span class="badge text-bg-warning">Warning</span>
+              <span class="badge text-bg-info">Info</span>
+              <span class="badge text-bg-light">Light</span>
+              <span class="badge text-bg-dark">Dark</span>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+              <span class="badge rounded-pill text-bg-primary">Pill primary</span>
+              <span class="badge rounded-pill text-bg-success">Pill success</span>
+            </div>
+            <button type="button" class="btn btn-primary position-relative">
+              Mensajes
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                4
+                <span class="visually-hidden">mensajes sin leer</span>
+              </span>
+            </button>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Badges con todos los colores --&gt;
+&lt;span class="badge text-bg-primary"&gt;Primary&lt;/span&gt;
+&lt;span class="badge text-bg-success"&gt;Success&lt;/span&gt;
+&lt;span class="badge text-bg-danger"&gt;Danger&lt;/span&gt;
+&lt;span class="badge text-bg-warning"&gt;Warning&lt;/span&gt;
+&lt;span class="badge text-bg-info"&gt;Info&lt;/span&gt;
+&lt;span class="badge text-bg-light"&gt;Light&lt;/span&gt;
+&lt;span class="badge text-bg-dark"&gt;Dark&lt;/span&gt;
+
+&lt;!-- Versión pill (con bordes redondeados) --&gt;
+&lt;span class="badge rounded-pill text-bg-primary"&gt;Pill primary&lt;/span&gt;
+&lt;span class="badge rounded-pill text-bg-success"&gt;Pill success&lt;/span&gt;
+
+&lt;!-- Badge en esquina de un botón --&gt;
+&lt;button type="button" class="btn btn-primary position-relative"&gt;
+  Mensajes
+  &lt;span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"&gt;
+    4
+    &lt;span class="visually-hidden"&gt;mensajes sin leer&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/button&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3. Alerts
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">3. Alerts</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="alert alert-primary">Alert primary</div>
+            <div class="alert alert-success">Alert success ✓</div>
+            <div class="alert alert-danger">Alert danger — algo ha ido mal</div>
+            <div class="alert alert-warning d-flex align-items-center">
+              <strong class="me-2">¡Atención!</strong>
+              <span>Revisa los datos antes de continuar.</span>
+            </div>
+            <div class="alert alert-info alert-dismissible fade show mb-0" role="alert">
+              Alert dismissible (puedes cerrarla con la X) →
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="alert alert-primary"&gt;Alert primary&lt;/div&gt;
+&lt;div class="alert alert-success"&gt;Alert success ✓&lt;/div&gt;
+&lt;div class="alert alert-danger"&gt;Alert danger — algo ha ido mal&lt;/div&gt;
+
+&lt;!-- Alert con contenido más rico --&gt;
+&lt;div class="alert alert-warning d-flex align-items-center"&gt;
+  &lt;strong class="me-2"&gt;¡Atención!&lt;/strong&gt;
+  &lt;span&gt;Revisa los datos antes de continuar.&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Alert que se puede cerrar (necesita Bootstrap JS) --&gt;
+&lt;div class="alert alert-info alert-dismissible fade show" role="alert"&gt;
+  Alert dismissible (puedes cerrarla con la X) →
+  &lt;button type="button" class="btn-close" data-bs-dismiss="alert"&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. Cards
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">4. Cards</h2>
+        <p>
+          La base es <code>.card</code> + <code>.card-body</code>. Se le pueden
+          añadir <code>card-header</code>, <code>card-footer</code>,
+          <code>card-title</code>, <code>card-img-top</code>, etc.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <h5 class="card-title">Card básica</h5>
+                    <p class="card-text">Solo body con título y texto.</p>
+                    <a href="#" class="btn btn-primary btn-sm">Acción</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card h-100">
+                  <div class="card-header">Header</div>
+                  <div class="card-body">
+                    <p class="card-text mb-0">Con header y footer.</p>
+                  </div>
+                  <div class="card-footer text-body-secondary small">Hace 2 min</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card h-100 text-bg-primary">
+                  <div class="card-body">
+                    <h5 class="card-title">Card de color</h5>
+                    <p class="card-text mb-0">Usa <code class="text-white">text-bg-primary</code> para fondo+texto.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Card básica --&gt;
+&lt;div class="card"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h5 class="card-title"&gt;Card básica&lt;/h5&gt;
+    &lt;p class="card-text"&gt;Solo body con título y texto.&lt;/p&gt;
+    &lt;a href="#" class="btn btn-primary btn-sm"&gt;Acción&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Card con header y footer --&gt;
+&lt;div class="card"&gt;
+  &lt;div class="card-header"&gt;Header&lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;p class="card-text mb-0"&gt;Con header y footer.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="card-footer text-body-secondary small"&gt;Hace 2 min&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Card de color (fondo + texto a la vez con text-bg-*) --&gt;
+&lt;div class="card text-bg-primary"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h5 class="card-title"&gt;Card de color&lt;/h5&gt;
+    &lt;p class="card-text mb-0"&gt;Usa text-bg-primary para fondo+texto.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5. Navbar
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">5. Navbar</h2>
+        <p>
+          <code>.navbar</code> es responsive: con <code>navbar-expand-{bp}</code>
+          se colapsa por debajo de ese breakpoint en un menú hamburguesa.
+        </p>
+        <div class="demo">
+          <div class="demo__preview p-0">
+            <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+              <div class="container-fluid">
+                <a class="navbar-brand" href="#">MiApp</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nbDemo">
+                  <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="nbDemo">
+                  <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
+                  </ul>
+                  <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Buscar">
+                    <button class="btn btn-outline-success" type="submit">Buscar</button>
+                  </form>
+                </div>
+              </div>
+            </nav>
+          </div>
+          <pre class="demo__code"><code>&lt;nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom"&gt;
+  &lt;div class="container-fluid"&gt;
+    &lt;a class="navbar-brand" href="#"&gt;MiApp&lt;/a&gt;
+    &lt;button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nb"&gt;
+      &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="collapse navbar-collapse" id="nb"&gt;
+      &lt;ul class="navbar-nav me-auto mb-2 mb-lg-0"&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link active" href="#"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Productos&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;form class="d-flex" role="search"&gt;
+        &lt;input class="form-control me-2" type="search" placeholder="Buscar"&gt;
+        &lt;button class="btn btn-outline-success" type="submit"&gt;Buscar&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           6. Breadcrumb
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">6. Breadcrumb</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <nav>
+              <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="#">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="#">Productos</a></li>
+                <li class="breadcrumb-item active">Camisetas</li>
+              </ol>
+            </nav>
+          </div>
+          <pre class="demo__code"><code>&lt;nav&gt;
+  &lt;ol class="breadcrumb"&gt;
+    &lt;li class="breadcrumb-item"&gt;&lt;a href="#"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="breadcrumb-item"&gt;&lt;a href="#"&gt;Productos&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="breadcrumb-item active"&gt;Camisetas&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           7. List group
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">7. List group</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <ul class="list-group">
+                  <li class="list-group-item active">Activo</li>
+                  <li class="list-group-item">Item normal</li>
+                  <li class="list-group-item disabled">Deshabilitado</li>
+                  <li class="list-group-item">Otro item</li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <div class="list-group">
+                  <a href="#" class="list-group-item list-group-item-action active">Link activo</a>
+                  <a href="#" class="list-group-item list-group-item-action">Link normal</a>
+                  <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                    Mensajes
+                    <span class="badge text-bg-primary rounded-pill">14</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Lista de elementos estáticos --&gt;
+&lt;ul class="list-group"&gt;
+  &lt;li class="list-group-item active"&gt;Activo&lt;/li&gt;
+  &lt;li class="list-group-item"&gt;Item normal&lt;/li&gt;
+  &lt;li class="list-group-item disabled"&gt;Deshabilitado&lt;/li&gt;
+  &lt;li class="list-group-item"&gt;Otro item&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Lista de links clickables (action) --&gt;
+&lt;div class="list-group"&gt;
+  &lt;a href="#" class="list-group-item list-group-item-action active"&gt;Link activo&lt;/a&gt;
+  &lt;a href="#" class="list-group-item list-group-item-action"&gt;Link normal&lt;/a&gt;
+  &lt;a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"&gt;
+    Mensajes
+    &lt;span class="badge text-bg-primary rounded-pill"&gt;14&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           8. Pagination
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">8. Pagination</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <nav>
+              <ul class="pagination mb-0">
+                <li class="page-item disabled"><a class="page-link" href="#">«</a></li>
+                <li class="page-item"><a class="page-link" href="#">1</a></li>
+                <li class="page-item active"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">»</a></li>
+              </ul>
+            </nav>
+          </div>
+          <pre class="demo__code"><code>&lt;nav&gt;
+  &lt;ul class="pagination"&gt;
+    &lt;li class="page-item disabled"&gt;&lt;a class="page-link" href="#"&gt;«&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="page-item active"&gt;&lt;a class="page-link" href="#"&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;»&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           9. Progress y spinners
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">9. Progress y spinners</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="progress mb-2" role="progressbar">
+              <div class="progress-bar" style="width: 25%">25%</div>
+            </div>
+            <div class="progress mb-2" role="progressbar">
+              <div class="progress-bar bg-success" style="width: 60%">60%</div>
+            </div>
+            <div class="progress mb-3" role="progressbar">
+              <div class="progress-bar progress-bar-striped progress-bar-animated bg-warning" style="width: 85%">85%</div>
+            </div>
+            <div class="d-flex gap-3 align-items-center">
+              <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Cargando...</span></div>
+              <div class="spinner-grow text-success" role="status"><span class="visually-hidden">Cargando...</span></div>
+              <div class="spinner-border spinner-border-sm text-danger" role="status"></div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Barras de progreso --&gt;
+&lt;div class="progress" role="progressbar"&gt;
+  &lt;div class="progress-bar" style="width: 25%"&gt;25%&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="progress" role="progressbar"&gt;
+  &lt;div class="progress-bar bg-success" style="width: 60%"&gt;60%&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="progress" role="progressbar"&gt;
+  &lt;div class="progress-bar progress-bar-striped progress-bar-animated bg-warning" style="width: 85%"&gt;85%&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Spinners --&gt;
+&lt;div class="d-flex gap-3 align-items-center"&gt;
+  &lt;div class="spinner-border text-primary" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Cargando...&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="spinner-grow text-success" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Cargando...&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="spinner-border spinner-border-sm text-danger" role="status"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-top py-4 mt-5">
+      <div class="container footer-strong d-flex justify-content-between align-items-center small">
+        <a href="/03-tipografia-utilidades/">← Anterior: 03 · Tipografía y utilidades</a>
+        <a href="/05-componentes-js/">Siguiente: 05 · Componentes JS →</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>03 · Tipografía y utilidades — Bootstrap 5</title>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/">← Bootstrap 5</a>
+        <span class="navbar-text">03 · Tipografía y utilidades</span>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <header class="mb-5">
+        <p class="text-uppercase text-body-secondary small mb-1">Bloque 03</p>
+        <h1 class="display-5 mb-2">Tipografía y utilidades</h1>
+        <p class="lead text-body-secondary mb-0">
+          Headings, display, lead, utilidades de texto, espaciado
+          (<code>m-*</code> y <code>p-*</code>), colores, fondos, bordes,
+          sombras y sizing. Es el material que más vas a usar.
+        </p>
+      </header>
+
+      <!-- =================================================================
+           1. Headings
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">1. Headings (<code>h1</code>–<code>h6</code>)</h2>
+        <p>
+          Las etiquetas <code>h1</code>–<code>h6</code> ya tienen estilos.
+          Si quieres aplicar el <em>look</em> de un heading a un elemento sin
+          cambiar la jerarquía semántica, usa las clases <code>.h1</code>–<code>.h6</code>.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <h1>Heading 1</h1>
+            <h2>Heading 2</h2>
+            <h3>Heading 3</h3>
+            <h4>Heading 4</h4>
+            <h5>Heading 5</h5>
+            <h6>Heading 6</h6>
+            <p class="h3 mb-0">Un <code>&lt;p&gt;</code> con clase <code>.h3</code></p>
+          </div>
+          <pre class="demo__code"><code>&lt;h1&gt;Heading 1&lt;/h1&gt;
+&lt;h2&gt;Heading 2&lt;/h2&gt;
+&lt;p class="h3"&gt;Un p con estilo de h3&lt;/p&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           2. Display headings
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">2. Display headings (titulares grandes)</h2>
+        <p>
+          Para hero sections y landing pages, las clases <code>display-1</code>
+          a <code>display-6</code> dan titulares grandes y ligeros.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <h1 class="display-1">display-1</h1>
+            <h1 class="display-3">display-3</h1>
+            <h1 class="display-6 mb-0">display-6</h1>
+          </div>
+          <pre class="demo__code"><code>&lt;h1 class="display-1"&gt;Hola&lt;/h1&gt;
+&lt;h1 class="display-3"&gt;Hola&lt;/h1&gt;
+&lt;h1 class="display-6"&gt;Hola&lt;/h1&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3. Lead, small, muted
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">3. Lead, small y texto secundario</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <p class="lead">Un párrafo <code>.lead</code> para introducciones.</p>
+            <p>Un párrafo normal sin clases.</p>
+            <p><small>Un texto pequeño con <code>&lt;small&gt;</code>.</small></p>
+            <p class="text-body-secondary mb-0">Texto secundario con <code>.text-body-secondary</code> (sustituye al antiguo <code>.text-muted</code>).</p>
+          </div>
+          <pre class="demo__code"><code>&lt;p class="lead"&gt;Introducción destacada&lt;/p&gt;
+&lt;p&gt;Párrafo normal&lt;/p&gt;
+&lt;small&gt;Texto pequeño&lt;/small&gt;
+&lt;p class="text-body-secondary"&gt;Texto secundario&lt;/p&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. Utilidades de texto
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">4. Utilidades de texto</h2>
+        <p>
+          Alineación, peso, decoración, mayúsculas, truncado, monospace,
+          wrap y break.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <p class="text-start">text-start (izquierda)</p>
+            <p class="text-center">text-center</p>
+            <p class="text-end">text-end (derecha)</p>
+            <p><span class="fw-bold">fw-bold</span> · <span class="fw-semibold">fw-semibold</span> · <span class="fw-light">fw-light</span></p>
+            <p><span class="fst-italic">fst-italic</span> · <span class="text-decoration-underline">underline</span> · <span class="text-decoration-line-through">tachado</span></p>
+            <p><span class="text-uppercase">uppercase</span> · <span class="text-lowercase">LOWERCASE</span> · <span class="text-capitalize">cada palabra capitalizada</span></p>
+            <p class="text-truncate" style="max-width: 250px;">Texto que se trunca con puntos suspensivos cuando se queda sin sitio dentro de su contenedor.</p>
+            <p><code class="font-monospace">font-monospace para código inline</code></p>
+            <p class="mb-0 text-break" style="max-width: 250px;">https://un-enlace-muy-largo-que-se-rompe-text-break/dentro-del-contenedor</p>
+          </div>
+          <pre class="demo__code"><code>&lt;p class="text-start"&gt;text-start (izquierda)&lt;/p&gt;
+&lt;p class="text-center"&gt;text-center&lt;/p&gt;
+&lt;p class="text-end"&gt;text-end (derecha)&lt;/p&gt;
+
+&lt;p&gt;
+  &lt;span class="fw-bold"&gt;fw-bold&lt;/span&gt; ·
+  &lt;span class="fw-semibold"&gt;fw-semibold&lt;/span&gt; ·
+  &lt;span class="fw-light"&gt;fw-light&lt;/span&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+  &lt;span class="fst-italic"&gt;fst-italic&lt;/span&gt; ·
+  &lt;span class="text-decoration-underline"&gt;underline&lt;/span&gt; ·
+  &lt;span class="text-decoration-line-through"&gt;tachado&lt;/span&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+  &lt;span class="text-uppercase"&gt;uppercase&lt;/span&gt; ·
+  &lt;span class="text-lowercase"&gt;LOWERCASE&lt;/span&gt; ·
+  &lt;span class="text-capitalize"&gt;cada palabra capitalizada&lt;/span&gt;
+&lt;/p&gt;
+
+&lt;p class="text-truncate" style="max-width: 250px;"&gt;
+  Texto que se trunca con puntos suspensivos cuando se queda sin sitio dentro de su contenedor.
+&lt;/p&gt;
+
+&lt;code class="font-monospace"&gt;font-monospace para código inline&lt;/code&gt;
+
+&lt;p class="text-break" style="max-width: 250px;"&gt;
+  https://un-enlace-muy-largo-que-se-rompe-text-break/dentro-del-contenedor
+&lt;/p&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5. Espaciado
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">5. Espaciado: <code>m-*</code> y <code>p-*</code></h2>
+        <p>
+          La fórmula es <code>{propiedad}{lado}-{breakpoint}-{tamaño}</code>.
+          Tamaños de <strong>0 a 5</strong> (más <code>auto</code> para margen).
+        </p>
+        <div class="table-responsive mb-3">
+          <table class="table table-sm align-middle">
+            <thead>
+              <tr><th>Letra</th><th>Significa</th><th>Ejemplos</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>m</code></td><td>margin</td><td><code>m-3</code>, <code>mt-2</code>, <code>mx-auto</code></td></tr>
+              <tr><td><code>p</code></td><td>padding</td><td><code>p-4</code>, <code>py-2</code></td></tr>
+              <tr><td><code>t / b</code></td><td>top / bottom</td><td><code>mt-3</code>, <code>pb-1</code></td></tr>
+              <tr><td><code>s / e</code></td><td>start (left) / end (right)</td><td><code>ms-2</code>, <code>pe-3</code></td></tr>
+              <tr><td><code>x / y</code></td><td>horizontal / vertical</td><td><code>px-3</code>, <code>my-2</code></td></tr>
+              <tr><td>(nada)</td><td>todos los lados</td><td><code>m-3</code>, <code>p-0</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="p-0 mb-2 bg-primary-subtle border border-primary-subtle rounded">
+              <div class="p-0 bg-warning-subtle">p-0</div>
+            </div>
+            <div class="p-3 mb-2 bg-primary-subtle border border-primary-subtle rounded">
+              <div class="p-0 bg-warning-subtle">p-3</div>
+            </div>
+            <div class="p-5 bg-primary-subtle border border-primary-subtle rounded">
+              <div class="p-0 bg-warning-subtle">p-5</div>
+            </div>
+            <p class="mt-3 mb-0 small text-body-secondary">
+              <code>mx-auto</code> centra horizontalmente un bloque con ancho fijo:
+            </p>
+            <div class="mx-auto mt-2 p-2 bg-success-subtle border border-success-subtle rounded text-center" style="max-width: 200px;">
+              mx-auto + max-width
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="p-3"&gt;...&lt;/div&gt;        &lt;!-- padding 1rem todos lados --&gt;
+&lt;div class="mt-4 mb-2"&gt;...&lt;/div&gt; &lt;!-- margin-top grande, bottom pequeño --&gt;
+&lt;div class="px-3 py-2"&gt;...&lt;/div&gt; &lt;!-- padding horizontal y vertical --&gt;
+&lt;div class="mx-auto"&gt;...&lt;/div&gt;   &lt;!-- centrado horizontal --&gt;
+
+&lt;!-- Responsive: md-up tiene más padding --&gt;
+&lt;div class="p-2 p-md-4"&gt;...&lt;/div&gt;</code></pre>
+        </div>
+        <p class="small text-body-secondary mb-0">
+          Equivalencias: 0 → 0, 1 → 0.25rem, 2 → 0.5rem, 3 → 1rem, 4 → 1.5rem, 5 → 3rem.
+        </p>
+      </section>
+
+      <!-- =================================================================
+           6. Colores de texto y fondo
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">6. Colores</h2>
+        <p>
+          Bootstrap tiene una paleta semántica: <code>primary</code>,
+          <code>secondary</code>, <code>success</code>, <code>danger</code>,
+          <code>warning</code>, <code>info</code>, <code>light</code>,
+          <code>dark</code>. Más sus variantes <code>-subtle</code> y
+          <code>-emphasis</code>.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <p class="text-primary mb-1">text-primary</p>
+            <p class="text-success mb-1">text-success</p>
+            <p class="text-danger mb-1">text-danger</p>
+            <p class="text-warning mb-1">text-warning</p>
+            <p class="text-info mb-3">text-info</p>
+
+            <div class="p-2 mb-1 bg-primary text-white rounded">bg-primary</div>
+            <div class="p-2 mb-1 bg-primary-subtle text-primary-emphasis rounded">bg-primary-subtle + text-primary-emphasis</div>
+            <div class="p-2 mb-1 bg-success text-white rounded">bg-success</div>
+            <div class="p-2 mb-0 bg-warning-subtle text-warning-emphasis rounded">bg-warning-subtle + text-warning-emphasis</div>
+          </div>
+          <pre class="demo__code"><code>&lt;p class="text-primary"&gt;Azul&lt;/p&gt;
+&lt;p class="text-danger"&gt;Rojo&lt;/p&gt;
+
+&lt;div class="bg-primary text-white"&gt;Fondo sólido&lt;/div&gt;
+&lt;div class="bg-primary-subtle text-primary-emphasis"&gt;Fondo suave&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           7. Bordes y radios
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">7. Bordes y border-radius</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="d-flex flex-wrap gap-2">
+              <div class="p-3 border bg-body">border</div>
+              <div class="p-3 border border-primary bg-body">border-primary</div>
+              <div class="p-3 border border-2 border-success bg-body">border-2 success</div>
+              <div class="p-3 border border-bottom-0 bg-body">border-bottom-0</div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <div class="p-3 border rounded bg-body">rounded</div>
+              <div class="p-3 border rounded-3 bg-body">rounded-3</div>
+              <div class="p-3 border rounded-circle bg-body">rounded-circle</div>
+              <div class="p-3 border rounded-pill bg-body">rounded-pill</div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="border"&gt;...&lt;/div&gt;
+&lt;div class="border border-primary border-2"&gt;...&lt;/div&gt;
+&lt;div class="border-bottom-0"&gt;...&lt;/div&gt;
+
+&lt;div class="rounded"&gt;...&lt;/div&gt;
+&lt;div class="rounded-3"&gt;...&lt;/div&gt;        &lt;!-- 0 a 5 --&gt;
+&lt;div class="rounded-circle"&gt;...&lt;/div&gt;
+&lt;div class="rounded-pill"&gt;...&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           8. Sombras y sizing
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">8. Sombras y sizing</h2>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="d-flex flex-wrap gap-3 mb-3">
+              <div class="p-3 bg-body shadow-none border">shadow-none</div>
+              <div class="p-3 bg-body shadow-sm">shadow-sm</div>
+              <div class="p-3 bg-body shadow">shadow</div>
+              <div class="p-3 bg-body shadow-lg">shadow-lg</div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <div class="bg-primary-subtle border rounded text-center w-25 p-2">w-25</div>
+              <div class="bg-primary-subtle border rounded text-center w-50 p-2">w-50</div>
+              <div class="bg-primary-subtle border rounded text-center w-75 p-2">w-75</div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="shadow-sm"&gt;...&lt;/div&gt;
+&lt;div class="shadow"&gt;...&lt;/div&gt;
+&lt;div class="shadow-lg"&gt;...&lt;/div&gt;
+
+&lt;div class="w-25"&gt;...&lt;/div&gt;     &lt;!-- 25% del ancho del padre --&gt;
+&lt;div class="w-100"&gt;...&lt;/div&gt;
+&lt;div class="vh-100"&gt;...&lt;/div&gt;    &lt;!-- 100% del viewport height --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           9. Display
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">9. Display utilities</h2>
+        <p>
+          Para mostrar/ocultar o cambiar <code>display</code> según breakpoint.
+          Muy útil para ocultar cosas en móvil y mostrarlas en desktop.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <p class="d-none d-md-block text-success mb-1">Solo se ve a partir de md (≥ 768px)</p>
+            <p class="d-md-none text-danger mb-1">Solo se ve en móvil (&lt; 768px)</p>
+            <p class="d-inline border p-1 me-2">d-inline</p>
+            <p class="d-inline-block border p-1">d-inline-block</p>
+          </div>
+          <pre class="demo__code"><code>&lt;p class="d-none d-md-block"&gt;Solo desktop&lt;/p&gt;
+&lt;p class="d-md-none"&gt;Solo móvil&lt;/p&gt;
+&lt;p class="d-flex"&gt;Aplica display: flex&lt;/p&gt;
+&lt;p class="d-grid"&gt;Aplica display: grid&lt;/p&gt;</code></pre>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="border-top py-4 mt-5">
+      <div class="container footer-strong d-flex justify-content-between align-items-center small">
+        <a href="/02-layout/">← Anterior: 02 · Layout</a>
+        <a href="/04-componentes-css/">Siguiente: 04 · Componentes CSS →</a>
+      </div>
+    </footer>
+  </body>
+</html>

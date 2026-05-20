@@ -1,0 +1,225 @@
+// =============================================================================
+// Bootstrap personalizado con Sass — paleta pastel (lavanda + melocotón)
+// =============================================================================
+// Patrón estándar de customización:
+//   1. Importamos `functions` (las funciones de Sass que Bootstrap necesita).
+//   2. Sobrescribimos las variables que queramos ANTES de importar el resto.
+//   3. Importamos `variables`, `variables-dark`, `maps`, `mixins`, `root`.
+//   4. Importamos los módulos de Bootstrap.
+// =============================================================================
+
+// 1. Funciones de Bootstrap (obligatorio antes de las variables).
+@import "bootstrap/scss/functions";
+
+// 2. Variables propias — paleta pastel
+// ----------------------------------------------------------------------------
+// Colores semánticos
+$primary:   #b8a4e3;  // lavanda
+$secondary: #d8c8e8;  // lavanda más claro / gris-lila
+$success:   #a8d5ba;  // menta
+$info:      #a8c8e0;  // cielo
+$warning:   #f5d6a8;  // melocotón
+$danger:    #f4a8a8;  // coral
+$light:     #fdf8f3;  // crema (fondo base)
+$dark:      #4a3f55;  // ciruela (texto base)
+
+// Tipografía
+$font-family-sans-serif: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$headings-font-weight: 600;
+$headings-color: $dark;
+
+// Body
+$body-bg: $light;
+$body-color: $dark;
+$body-secondary-color: rgba($dark, 0.6);
+
+// Bordes y radios — todo un pelín más redondeado y suave
+$border-color: rgba($dark, 0.1);
+$border-radius: 0.75rem;
+$border-radius-sm: 0.5rem;
+$border-radius-lg: 1rem;
+$border-radius-xl: 1.5rem;
+$border-radius-pill: 50rem;
+
+// Sombras suaves
+$box-shadow-sm: 0 2px 8px rgba($dark, 0.06);
+$box-shadow: 0 4px 16px rgba($dark, 0.08);
+$box-shadow-lg: 0 12px 32px rgba($dark, 0.1);
+
+// Componentes específicos
+$navbar-light-color: rgba($dark, 0.7);
+$navbar-light-hover-color: $dark;
+$navbar-light-active-color: $primary;
+
+$card-border-color: rgba($dark, 0.08);
+$card-cap-bg: rgba($primary, 0.08);
+
+$input-border-color: rgba($dark, 0.15);
+$input-focus-border-color: lighten($primary, 5%);
+$input-focus-box-shadow: 0 0 0 0.2rem rgba($primary, 0.2);
+
+$btn-font-weight: 500;
+
+// 3. Variables por defecto de Bootstrap + el resto del núcleo.
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/root";
+
+// 4. Componentes y utilidades de Bootstrap.
+@import "bootstrap/scss/bootstrap";
+
+// =============================================================================
+// Estilos propios (van DESPUÉS de Bootstrap para tener prioridad).
+// =============================================================================
+
+// Fuente desde Google Fonts.
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
+
+// Serif para titulares de hero, citas, etc.
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+// Bloque "ejemplo + código" que usamos en toda la doc.
+.demo {
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  background-color: #fff;
+
+  &__preview {
+    padding: 1.5rem;
+    background-color: #fff;
+  }
+
+  &__code {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    background-color: #f5eee4;
+    border-top: 1px solid var(--bs-border-color);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    overflow-x: auto;
+    color: #5b4a3f;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+// Para que las celdas de ejemplo del grid se vean bien.
+.grid-cell {
+  padding: 0.75rem 1rem;
+  background-color: rgba($primary, 0.18);
+  border: 1px solid rgba($primary, 0.35);
+  color: $dark;
+  border-radius: var(--bs-border-radius);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+// Fondos decorativos con manchas pastel (blobs).
+.bg-blobs {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+    z-index: -1;
+  }
+
+  &::before {
+    width: 420px;
+    height: 420px;
+    background: $primary;
+    top: -120px;
+    left: -100px;
+  }
+
+  &::after {
+    width: 360px;
+    height: 360px;
+    background: $warning;
+    bottom: -140px;
+    right: -80px;
+  }
+}
+
+// Tarjetas con un toque más cariñoso.
+.card-soft {
+  border: 1px solid rgba($dark, 0.14);
+  border-radius: var(--bs-border-radius-lg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--bs-box-shadow-lg);
+    border-color: rgba($primary, 0.5);
+  }
+}
+
+// Footer con más presencia: todo en lavanda oscurecido (texto y links).
+.footer-strong {
+  color: darken($primary, 20%);
+  font-weight: 500;
+
+  a {
+    color: darken($primary, 20%);
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      color: darken($primary, 30%);
+      text-decoration: underline;
+    }
+  }
+}
+
+// Chips de bloque (01, 02, ...).
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 50rem;
+  background-color: rgba($primary, 0.15);
+  color: darken($primary, 25%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  &--peach {
+    background-color: rgba($warning, 0.3);
+    color: darken($warning, 35%);
+  }
+
+  &--mint {
+    background-color: rgba($success, 0.3);
+    color: darken($success, 30%);
+  }
+
+  &--sky {
+    background-color: rgba($info, 0.3);
+    color: darken($info, 30%);
+  }
+
+  &--coral {
+    background-color: rgba($danger, 0.3);
+    color: darken($danger, 25%);
+  }
+
+  &--ciruela {
+    background-color: rgba($dark, 0.1);
+    color: $dark;
+  }
+}
