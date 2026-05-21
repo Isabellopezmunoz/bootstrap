@@ -29,6 +29,7 @@ export default defineConfig({
         tablasImagenes: resolve(__dirname, '08-tablas-imagenes/index.html'),
         posicionamiento: resolve(__dirname, '09-posicionamiento/index.html'),
         patrones: resolve(__dirname, '10-patrones/index.html'),
+        chuleta: resolve(__dirname, '11-chuleta/index.html'),
       },
     },
   },

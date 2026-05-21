@@ -184,6 +184,19 @@ $btn-font-weight: 500;
   }
 }
 
+// Píldora de clase para la chuleta visual (ej.: "mt-3", "d-flex").
+.clase-pill {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  margin: 0 0.25rem 0.4rem 0;
+  border-radius: 0.4rem;
+  background-color: #f5eee4;
+  border: 1px solid rgba($dark, 0.1);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  color: #5b4a3f;
+}
+
 // Chips de bloque (01, 02, ...).
 .chip {
   display: inline-flex;

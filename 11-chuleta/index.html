@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>11 · Chuleta de Bootstrap — Bootstrap 5</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/">← Bootstrap 5</a>
+        <span class="navbar-text">11 · Chuleta de Bootstrap</span>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <header class="mb-5">
+        <p class="text-uppercase text-body-secondary small mb-1">Bloque 11</p>
+        <h1 class="display-5 mb-2">Chuleta de Bootstrap</h1>
+        <p class="lead text-body-secondary mb-0">
+          Una referencia rápida de las clases más usadas de Bootstrap 5,
+          agrupadas por tema. No hace falta sabérselas: con echarle un ojo
+          aquí ya te haces una idea de qué puede hacer Bootstrap y con qué clase.
+        </p>
+      </header>
+
+      <!-- ==============================================================
+           CÓMO SE LEE
+           ============================================================== -->
+      <div class="alert alert-info d-flex flex-column flex-md-row gap-2 align-items-md-center mb-5">
+        <strong class="me-2">Cómo leer esta chuleta:</strong>
+        <span>
+          cada <span class="clase-pill mb-0">clase</span> es una pieza que pones
+          en el atributo <code>class="..."</code> de un elemento HTML. Se
+          combinan libremente entre sí.
+        </span>
+      </div>
+
+      <!-- ==============================================================
+           1. LAYOUT Y GRID
+           ============================================================== -->
+      <section class="mb-5">
+        <h2 class="h4 mb-3 pb-2 border-bottom">
+          <span class="chip me-2">Layout</span> Estructura y rejilla
+        </h2>
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Contenedores</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">container</span> ancho fijo según pantalla</p>
+                <p class="mb-1"><span class="clase-pill mb-0">container-fluid</span> siempre 100%</p>
+                <p class="mb-0"><span class="clase-pill mb-0">container-md</span> 100% hasta <code>md</code></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Rejilla de 12 columnas</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">row</span> la fila contenedora</p>
+                <p class="mb-1"><span class="clase-pill mb-0">col</span> columna automática</p>
+                <p class="mb-1"><span class="clase-pill mb-0">col-6</span> ocupa 6 de 12</p>
+                <p class="mb-1"><span class="clase-pill mb-0">col-md-4</span> 4 columnas desde <code>md</code></p>
+                <p class="mb-0"><span class="clase-pill mb-0">col-auto</span> el ancho de su contenido</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Ajustes del grid</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">g-3</span> separación entre columnas (0–5)</p>
+                <p class="mb-1"><span class="clase-pill mb-0">offset-md-2</span> empuja 2 columnas</p>
+                <p class="mb-1"><span class="clase-pill mb-0">order-1</span> reordena visualmente</p>
+                <p class="mb-0"><span class="clase-pill mb-0">row-cols-3</span> 3 columnas por fila</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           2. BREAKPOINTS
+           ============================================================== -->
+      <section class="mb-5">
+        <h2 class="h4 mb-3 pb-2 border-bottom">
+          <span class="chip chip--mint me-2">Responsive</span> Breakpoints
+        </h2>
+        <div class="card card-soft">
+          <div class="card-body p-4">
+            <p class="text-body-secondary small mb-3">
+              El prefijo se aplica <strong>desde ese ancho hacia arriba</strong>.
+              El móvil no tiene prefijo (es el valor por defecto). Sirven para
+              casi todas las clases: <code>col-*</code>, <code>d-*</code>,
+              <code>text-*</code>, <code>p-*</code>...
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <div><span class="clase-pill mb-0">sm</span> <span class="small text-body-secondary">≥ 576px</span></div>
+              <div><span class="clase-pill mb-0">md</span> <span class="small text-body-secondary">≥ 768px</span></div>
+              <div><span class="clase-pill mb-0">lg</span> <span class="small text-body-secondary">≥ 992px</span></div>
+              <div><span class="clase-pill mb-0">xl</span> <span class="small text-body-secondary">≥ 1200px</span></div>
+              <div><span class="clase-pill mb-0">xxl</span> <span class="small text-body-secondary">≥ 1400px</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           3. ESPACIADO
+           ============================================================== -->
+      <section class="mb-5">
+        <h2 class="h4 mb-3 pb-2 border-bottom">
+          <span class="chip chip--sky me-2">Espaciado</span> Margin y padding
+        </h2>
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">La fórmula</h3>
+                <p class="text-body-secondary small mb-2">
+                  <code>{m|p}{lado}-{tamaño}</code> — tamaños del 0 al 5.
+                </p>
+                <p class="mb-1"><span class="clase-pill mb-0">m</span> margin · <span class="clase-pill mb-0">p</span> padding</p>
+                <p class="mb-1"><span class="clase-pill mb-0">t</span> top · <span class="clase-pill mb-0">b</span> bottom</p>
+                <p class="mb-1"><span class="clase-pill mb-0">s</span> izquierda · <span class="clase-pill mb-0">e</span> derecha</p>
+                <p class="mb-0"><span class="clase-pill mb-0">x</span> horizontal · <span class="clase-pill mb-0">y</span> vertical</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Ejemplos típicos</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">mt-3</span> margen arriba</p>
+                <p class="mb-1"><span class="clase-pill mb-0">mb-0</span> sin margen abajo</p>
+                <p class="mb-1"><span class="clase-pill mb-0">py-5</span> padding vertical grande</p>
+                <p class="mb-1"><span class="clase-pill mb-0">px-3</span> padding horizontal</p>
+                <p class="mb-0"><span class="clase-pill mb-0">mx-auto</span> centrado horizontal</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Equivalencias</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">0</span> 0</p>
+                <p class="mb-1"><span class="clase-pill mb-0">1</span> 0.25rem (4px)</p>
+                <p class="mb-1"><span class="clase-pill mb-0">2</span> 0.5rem (8px)</p>
+                <p class="mb-1"><span class="clase-pill mb-0">3</span> 1rem (16px)</p>
+                <p class="mb-1"><span class="clase-pill mb-0">4</span> 1.5rem (24px)</p>
+                <p class="mb-0"><span class="clase-pill mb-0">5</span> 3rem (48px)</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           4. FLEXBOX
+           ============================================================== -->
+      <section class="mb-5">
+        <h2 class="h4 mb-3 pb-2 border-bottom">
+          <span class="chip chip--peach me-2">Flexbox</span> Alinear y distribuir
+        </h2>
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Activar y dirección</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">d-flex</span> caja flex en fila</p>
+                <p class="mb-1"><span class="clase-pill mb-0">flex-column</span> apila en vertical</p>
+                <p class="mb-1"><span class="clase-pill mb-0">flex-wrap</span> permite saltar de línea</p>
+                <p class="mb-0"><span class="clase-pill mb-0">gap-2</span> separación entre hijos</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Eje horizontal (<code>justify</code>)</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">justify-content-start</span> al inicio</p>
+                <p class="mb-1"><span class="clase-pill mb-0">justify-content-center</span> al centro</p>
+                <p class="mb-1"><span class="clase-pill mb-0">justify-content-end</span> al final</p>
+                <p class="mb-0"><span class="clase-pill mb-0">justify-content-between</span> repartidos</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Eje vertical (<code>align</code>)</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">align-items-start</span> arriba</p>
+                <p class="mb-1"><span class="clase-pill mb-0">align-items-center</span> centro</p>
+                <p class="mb-1"><span class="clase-pill mb-0">align-items-end</span> abajo</p>
+                <p class="mb-0"><span class="clase-pill mb-0">ms-auto</span> empuja a la derecha</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           5. TIPOGRAFÍA
+           ============================================================== -->
+      <section class="mb-5">
+        <h2 class="h4 mb-3 pb-2 border-bottom">
+          <span class="chip chip--ciruela me-2">Texto</span> Tipografía
+        </h2>
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Tamaño y tipo</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">h1</span> … <span class="clase-pill mb-0">h6</span> look de heading</p>
+                <p class="mb-1"><span class="clase-pill mb-0">display-1</span> titular gigante</p>
+                <p class="mb-1"><span class="clase-pill mb-0">lead</span> párrafo destacado</p>
+                <p class="mb-1"><span class="clase-pill mb-0">small</span> texto pequeño</p>
+                <p class="mb-0"><span class="clase-pill mb-0">fs-1</span> … <span class="clase-pill mb-0">fs-6</span> tamaño suelto</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Peso y estilo</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">fw-bold</span> negrita</p>
+                <p class="mb-1"><span class="clase-pill mb-0">fw-semibold</span> semibold</p>
+                <p class="mb-1"><span class="clase-pill mb-0">fw-light</span> fina</p>
+                <p class="mb-1"><span class="clase-pill mb-0">fst-italic</span> cursiva</p>
+                <p class="mb-0"><span class="clase-pill mb-0">text-decoration-underline</span> subrayado</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Alineación y forma</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">text-start</span> <span class="clase-pill mb-0">text-center</span> <span class="clase-pill mb-0">text-end</span></p>
+                <p class="mb-1"><span class="clase-pill mb-0">text-uppercase</span> MAYÚSCULAS</p>
+                <p class="mb-1"><span class="clase-pill mb-0">text-truncate</span> recorta con …</p>
+                <p class="mb-0"><span class="clase-pill mb-0">font-monospace</span> tipo código</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           6. COLORES
+           ============================================================== -->
+      <section class="mb-5">
+        <h2 class="h4 mb-3 pb-2 border-bottom">
+          <span class="chip chip--coral me-2">Colores</span> Paleta y uso
+        </h2>
+        <div class="row g-4">
+
+          <div class="col-lg-5">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Los 8 colores semánticos</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge text-bg-primary">primary</span>
+                  <span class="badge text-bg-secondary">secondary</span>
+                  <span class="badge text-bg-success">success</span>
+                  <span class="badge text-bg-danger">danger</span>
+                  <span class="badge text-bg-warning">warning</span>
+                  <span class="badge text-bg-info">info</span>
+                  <span class="badge text-bg-light">light</span>
+                  <span class="badge text-bg-dark">dark</span>
+                </div>
+                <p class="text-body-secondary small mb-0 mt-3">
+                  Estos nombres se usan como sufijo en muchísimas clases.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Dónde se aplican</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">text-primary</span> color del texto</p>
+                <p class="mb-1"><span class="clase-pill mb-0">bg-success</span> color de fondo</p>
+                <p class="mb-1"><span class="clase-pill mb-0">border-danger</span> color del borde</p>
+                <p class="mb-1"><span class="clase-pill mb-0">btn-warning</span> color del botón</p>
+                <p class="mb-1"><span class="clase-pill mb-0">text-bg-info</span> fondo + texto a la vez</p>
+                <p class="mb-0"><span class="clase-pill mb-0">bg-primary-subtle</span> versión suave del fondo</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           7. COMPONENTES (SOLO CSS)
+           ============================================================== -->
+      <section class="mb-5">
+        <h2 class="h4 mb-3 pb-2 border-bottom">
+          <span class="chip me-2">Componentes</span> Piezas listas (solo CSS)
+        </h2>
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Botones</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">btn</span> base obligatoria</p>
+                <p class="mb-1"><span class="clase-pill mb-0">btn-primary</span> botón de color</p>
+                <p class="mb-1"><span class="clase-pill mb-0">btn-outline-primary</span> solo borde</p>
+                <p class="mb-0"><span class="clase-pill mb-0">btn-sm</span> <span class="clase-pill mb-0">btn-lg</span> tamaños</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Cards</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">card</span> la tarjeta</p>
+                <p class="mb-1"><span class="clase-pill mb-0">card-body</span> contenido</p>
+                <p class="mb-1"><span class="clase-pill mb-0">card-header</span> <span class="clase-pill mb-0">card-footer</span></p>
+                <p class="mb-0"><span class="clase-pill mb-0">card-title</span> <span class="clase-pill mb-0">card-text</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Avisos y etiquetas</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">alert alert-success</span> mensaje</p>
+                <p class="mb-1"><span class="clase-pill mb-0">badge</span> etiqueta pequeña</p>
+                <p class="mb-1"><span class="clase-pill mb-0">progress</span> barra de progreso</p>
+                <p class="mb-0"><span class="clase-pill mb-0">spinner-border</span> indicador de carga</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Navegación</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">navbar</span> barra superior</p>
+                <p class="mb-1"><span class="clase-pill mb-0">nav</span> menú de enlaces</p>
+                <p class="mb-1"><span class="clase-pill mb-0">breadcrumb</span> migas de pan</p>
+                <p class="mb-0"><span class="clase-pill mb-0">pagination</span> paginador</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Listas</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">list-group</span> lista con estilo</p>
+                <p class="mb-1"><span class="clase-pill mb-0">list-group-item</span> cada elemento</p>
+                <p class="mb-0"><span class="clase-pill mb-0">list-unstyled</span> lista sin viñetas</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Tablas</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">table</span> tabla con estilo</p>
+                <p class="mb-1"><span class="clase-pill mb-0">table-striped</span> filas alternas</p>
+                <p class="mb-1"><span class="clase-pill mb-0">table-hover</span> resalta al pasar</p>
+                <p class="mb-0"><span class="clase-pill mb-0">table-responsive</span> scroll en móvil</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           8. COMPONENTES JS
+           ============================================================== -->
+      <section class="mb-5">
+        <h2 class="h4 mb-3 pb-2 border-bottom">
+          <span class="chip chip--sky me-2">Interactivos</span> Componentes con JavaScript
+        </h2>
+        <div class="card card-soft">
+          <div class="card-body p-4">
+            <p class="text-body-secondary small mb-3">
+              Estos necesitan el JS de Bootstrap. Casi todos se activan poniendo
+              atributos <code>data-bs-*</code> en el HTML, sin escribir JavaScript.
+            </p>
+            <div class="row g-2">
+              <div class="col-6 col-md-4 col-lg-3"><span class="clase-pill mb-0">modal</span> ventana emergente</div>
+              <div class="col-6 col-md-4 col-lg-3"><span class="clase-pill mb-0">dropdown</span> menú desplegable</div>
+              <div class="col-6 col-md-4 col-lg-3"><span class="clase-pill mb-0">offcanvas</span> panel lateral</div>
+              <div class="col-6 col-md-4 col-lg-3"><span class="clase-pill mb-0">collapse</span> mostrar/ocultar</div>
+              <div class="col-6 col-md-4 col-lg-3"><span class="clase-pill mb-0">accordion</span> acordeón</div>
+              <div class="col-6 col-md-4 col-lg-3"><span class="clase-pill mb-0">carousel</span> carrusel</div>
+              <div class="col-6 col-md-4 col-lg-3"><span class="clase-pill mb-0">toast</span> notificación</div>
+              <div class="col-6 col-md-4 col-lg-3"><span class="clase-pill mb-0">tooltip</span> globo de ayuda</div>
+            </div>
+            <p class="text-body-secondary small mb-0 mt-3">
+              Se activan con <span class="clase-pill mb-0">data-bs-toggle="modal"</span>
+              + <span class="clase-pill mb-0">data-bs-target="#id"</span>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           9. FORMULARIOS
+           ============================================================== -->
+      <section class="mb-5">
+        <h2 class="h4 mb-3 pb-2 border-bottom">
+          <span class="chip chip--mint me-2">Formularios</span> Inputs y controles
+        </h2>
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Campos</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">form-control</span> input / textarea</p>
+                <p class="mb-1"><span class="clase-pill mb-0">form-select</span> desplegable select</p>
+                <p class="mb-1"><span class="clase-pill mb-0">form-label</span> etiqueta del campo</p>
+                <p class="mb-0"><span class="clase-pill mb-0">form-text</span> texto de ayuda</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Casillas</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">form-check</span> checkbox / radio</p>
+                <p class="mb-1"><span class="clase-pill mb-0">form-switch</span> interruptor</p>
+                <p class="mb-0"><span class="clase-pill mb-0">form-range</span> deslizador</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Extras</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">input-group</span> input + icono/botón</p>
+                <p class="mb-1"><span class="clase-pill mb-0">form-floating</span> etiqueta flotante</p>
+                <p class="mb-1"><span class="clase-pill mb-0">is-invalid</span> marcar error</p>
+                <p class="mb-0"><span class="clase-pill mb-0">is-valid</span> marcar correcto</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           10. UTILIDADES VARIAS
+           ============================================================== -->
+      <section class="mb-5">
+        <h2 class="h4 mb-3 pb-2 border-bottom">
+          <span class="chip chip--peach me-2">Utilidades</span> El cajón de herramientas
+        </h2>
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Mostrar / ocultar</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">d-none</span> oculto</p>
+                <p class="mb-1"><span class="clase-pill mb-0">d-block</span> visible en bloque</p>
+                <p class="mb-1"><span class="clase-pill mb-0">d-flex</span> <span class="clase-pill mb-0">d-grid</span></p>
+                <p class="mb-0"><span class="clase-pill mb-0">d-none d-md-block</span> oculto solo en móvil</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Bordes y esquinas</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">border</span> borde en los 4 lados</p>
+                <p class="mb-1"><span class="clase-pill mb-0">border-top</span> solo arriba</p>
+                <p class="mb-1"><span class="clase-pill mb-0">rounded</span> esquinas redondeadas</p>
+                <p class="mb-1"><span class="clase-pill mb-0">rounded-circle</span> círculo</p>
+                <p class="mb-0"><span class="clase-pill mb-0">rounded-pill</span> forma de píldora</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Sombras y tamaño</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">shadow-sm</span> <span class="clase-pill mb-0">shadow</span> <span class="clase-pill mb-0">shadow-lg</span></p>
+                <p class="mb-1"><span class="clase-pill mb-0">w-50</span> ancho 50%</p>
+                <p class="mb-1"><span class="clase-pill mb-0">w-100</span> ancho completo</p>
+                <p class="mb-0"><span class="clase-pill mb-0">vh-100</span> alto de toda la pantalla</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Posición</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">position-relative</span> en el padre</p>
+                <p class="mb-1"><span class="clase-pill mb-0">position-absolute</span> en el hijo</p>
+                <p class="mb-1"><span class="clase-pill mb-0">top-0</span> <span class="clase-pill mb-0">start-0</span> anclaje</p>
+                <p class="mb-1"><span class="clase-pill mb-0">translate-middle</span> centrado fino</p>
+                <p class="mb-0"><span class="clase-pill mb-0">sticky-top</span> se queda fijo arriba</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Imágenes</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">img-fluid</span> imagen responsive</p>
+                <p class="mb-1"><span class="clase-pill mb-0">img-thumbnail</span> imagen con marco</p>
+                <p class="mb-1"><span class="clase-pill mb-0">object-fit-cover</span> recorta para encajar</p>
+                <p class="mb-0"><span class="clase-pill mb-0">ratio ratio-16x9</span> proporción fija</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Otras útiles</h3>
+                <p class="mb-1"><span class="clase-pill mb-0">overflow-auto</span> scroll si hace falta</p>
+                <p class="mb-1"><span class="clase-pill mb-0">opacity-50</span> transparencia</p>
+                <p class="mb-1"><span class="clase-pill mb-0">visually-hidden</span> oculto pero accesible</p>
+                <p class="mb-0"><span class="clase-pill mb-0">z-3</span> capa por encima</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           11. THEMING + REGLA DE ORO
+           ============================================================== -->
+      <section class="mb-5">
+        <h2 class="h4 mb-3 pb-2 border-bottom">
+          <span class="chip chip--ciruela me-2">Para terminar</span> Personalizar y la regla de oro
+        </h2>
+        <div class="row g-4">
+
+          <div class="col-lg-6">
+            <div class="card card-soft h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">Personalizar Bootstrap</h3>
+                <p class="text-body-secondary small mb-2">
+                  Dos formas de cambiar colores, fuentes, etc.:
+                </p>
+                <p class="mb-1"><span class="clase-pill mb-0">var(--bs-primary)</span> CSS variable, al vuelo</p>
+                <p class="mb-1"><span class="clase-pill mb-0">$primary</span> variable Sass, al compilar</p>
+                <p class="mb-0"><span class="clase-pill mb-0">data-bs-theme="dark"</span> activa modo oscuro</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card card-soft h-100" style="background: linear-gradient(135deg, rgba(184,164,227,0.18), rgba(245,214,168,0.25));">
+              <div class="card-body p-4">
+                <h3 class="h6 mb-3">La regla de oro</h3>
+                <ol class="small text-body-secondary mb-0 ps-3">
+                  <li class="mb-2">¿Existe ya un <strong>componente</strong> para esto? Úsalo.</li>
+                  <li class="mb-2">¿Casi, pero no del todo? Ajústalo con <strong>utilidades</strong>.</li>
+                  <li>¿Nada encaja? Solo entonces escribe <strong>CSS propio</strong>.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="border-top pt-4">
+        <p class="text-body-secondary mb-0">
+          Esto es la foto general. Para cada tema con ejemplos visuales y
+          código para copiar, tienes los 10 bloques de la doc: empieza por
+          <a href="/01-fundamentos/">01 · Fundamentos</a> o salta al que
+          necesites desde el <a href="/">índice</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="border-top py-4 mt-5">
+      <div class="container footer-strong d-flex justify-content-between align-items-center small">
+        <a href="/10-patrones/">← Anterior: 10 · Patrones</a>
+        <a href="/">Volver al índice</a>
+      </div>
+    </footer>
+  </body>
+</html>
