@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>10 · Patrones y recetas — Bootstrap 5</title>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/">← Bootstrap 5</a>
+        <span class="navbar-text">10 · Patrones y recetas</span>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <header class="mb-5">
+        <p class="text-uppercase text-body-secondary small mb-1">Bloque 10</p>
+        <h1 class="display-5 mb-2">Patrones y recetas</h1>
+        <p class="lead text-body-secondary mb-0">
+          Secciones completas montadas combinando todo lo de los bloques
+          anteriores: un hero, un grid de tarjetas, una tabla de precios y
+          un footer. Copia, pega y adapta.
+        </p>
+      </header>
+
+      <div class="alert alert-info">
+        Aquí ya no se enseñan clases nuevas: se trata de ver cómo
+        <strong>se combinan</strong> grid, utilidades y componentes para
+        construir trozos reales de una web.
+      </div>
+
+      <!-- =================================================================
+           1. Hero
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">1. Sección hero</h2>
+        <p>
+          Grid de 2 columnas que se apila en móvil, con titular grande,
+          texto de apoyo y dos botones.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row align-items-center g-4 py-3">
+              <div class="col-lg-6">
+                <h3 class="display-6 mb-3">Tu producto, explicado en una frase clara.</h3>
+                <p class="text-body-secondary mb-4">
+                  Un párrafo de apoyo que cuenta el beneficio principal sin
+                  marear. Corto y directo.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="#" class="btn btn-primary btn-lg">Empezar gratis</a>
+                  <a href="#" class="btn btn-outline-secondary btn-lg">Ver demo</a>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="bg-primary-subtle border border-primary-subtle rounded-3 d-flex align-items-center justify-content-center" style="height: 220px;">
+                  <span class="text-primary-emphasis">imagen o captura del producto</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;section class="row align-items-center g-4"&gt;
+  &lt;div class="col-lg-6"&gt;
+    &lt;h1 class="display-6 mb-3"&gt;Tu producto, explicado en una frase clara.&lt;/h1&gt;
+    &lt;p class="text-body-secondary mb-4"&gt;Un párrafo de apoyo corto y directo.&lt;/p&gt;
+    &lt;div class="d-flex flex-wrap gap-2"&gt;
+      &lt;a href="#" class="btn btn-primary btn-lg"&gt;Empezar gratis&lt;/a&gt;
+      &lt;a href="#" class="btn btn-outline-secondary btn-lg"&gt;Ver demo&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-lg-6"&gt;
+    &lt;img src="captura.jpg" class="img-fluid rounded-3" alt="..."&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           2. Grid de features
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">2. Grid de características</h2>
+        <p>
+          Tres tarjetas que se reparten en desktop y se apilan en móvil, con
+          un icono, un título y un texto. <code>h-100</code> mantiene las
+          tres a la misma altura.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+              <div class="col">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <div class="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center mb-3" style="width:48px;height:48px;">
+                      <span class="fs-4">⚡</span>
+                    </div>
+                    <h3 class="h6">Rápido</h3>
+                    <p class="text-body-secondary small mb-0">Una frase explicando esta ventaja.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <div class="rounded-circle bg-success-subtle d-flex align-items-center justify-content-center mb-3" style="width:48px;height:48px;">
+                      <span class="fs-4">🔒</span>
+                    </div>
+                    <h3 class="h6">Seguro</h3>
+                    <p class="text-body-secondary small mb-0">Otra ventaja, también en una frase.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <div class="rounded-circle bg-warning-subtle d-flex align-items-center justify-content-center mb-3" style="width:48px;height:48px;">
+                      <span class="fs-4">💡</span>
+                    </div>
+                    <h3 class="h6">Sencillo</h3>
+                    <p class="text-body-secondary small mb-0">La tercera ventaja del producto.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="row row-cols-1 row-cols-md-3 g-4"&gt;
+  &lt;div class="col"&gt;
+    &lt;div class="card h-100"&gt;
+      &lt;div class="card-body"&gt;
+        &lt;div class="rounded-circle bg-primary-subtle d-flex
+                    align-items-center justify-content-center mb-3"
+             style="width:48px;height:48px;"&gt;⚡&lt;/div&gt;
+        &lt;h3 class="h6"&gt;Rápido&lt;/h3&gt;
+        &lt;p class="text-body-secondary small mb-0"&gt;Una frase explicando la ventaja.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;!-- ...repite la columna para cada feature... --&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3. Tabla de precios
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">3. Tabla de precios (pricing)</h2>
+        <p>
+          Tres planes en columnas. El plan central se destaca con borde de
+          color y un badge. Cada uno con su lista de ventajas y su botón.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+              <div class="col">
+                <div class="card h-100">
+                  <div class="card-body text-center p-4">
+                    <h3 class="h5">Básico</h3>
+                    <p class="display-6 my-3">0 €<span class="fs-6 text-body-secondary">/mes</span></p>
+                    <ul class="list-unstyled text-body-secondary small mb-4">
+                      <li class="mb-1">1 proyecto</li>
+                      <li class="mb-1">Soporte por email</li>
+                      <li>1 GB de espacio</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline-primary w-100">Elegir</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card h-100 border-primary">
+                  <div class="card-body text-center p-4">
+                    <span class="badge text-bg-primary mb-2">Más popular</span>
+                    <h3 class="h5">Pro</h3>
+                    <p class="display-6 my-3">12 €<span class="fs-6 text-body-secondary">/mes</span></p>
+                    <ul class="list-unstyled text-body-secondary small mb-4">
+                      <li class="mb-1">Proyectos ilimitados</li>
+                      <li class="mb-1">Soporte prioritario</li>
+                      <li>50 GB de espacio</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary w-100">Elegir</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card h-100">
+                  <div class="card-body text-center p-4">
+                    <h3 class="h5">Empresa</h3>
+                    <p class="display-6 my-3">39 €<span class="fs-6 text-body-secondary">/mes</span></p>
+                    <ul class="list-unstyled text-body-secondary small mb-4">
+                      <li class="mb-1">Todo lo de Pro</li>
+                      <li class="mb-1">Gestor de cuenta</li>
+                      <li>Espacio ilimitado</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline-primary w-100">Elegir</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="row row-cols-1 row-cols-md-3 g-4"&gt;
+
+  &lt;!-- Plan normal --&gt;
+  &lt;div class="col"&gt;
+    &lt;div class="card h-100"&gt;
+      &lt;div class="card-body text-center p-4"&gt;
+        &lt;h3 class="h5"&gt;Básico&lt;/h3&gt;
+        &lt;p class="display-6 my-3"&gt;0 €&lt;span class="fs-6 text-body-secondary"&gt;/mes&lt;/span&gt;&lt;/p&gt;
+        &lt;ul class="list-unstyled text-body-secondary small mb-4"&gt;
+          &lt;li&gt;1 proyecto&lt;/li&gt;
+          &lt;li&gt;Soporte por email&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;a href="#" class="btn btn-outline-primary w-100"&gt;Elegir&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Plan destacado: card con border-primary y un badge --&gt;
+  &lt;div class="col"&gt;
+    &lt;div class="card h-100 border-primary"&gt;
+      &lt;div class="card-body text-center p-4"&gt;
+        &lt;span class="badge text-bg-primary mb-2"&gt;Más popular&lt;/span&gt;
+        &lt;h3 class="h5"&gt;Pro&lt;/h3&gt;
+        ...
+        &lt;a href="#" class="btn btn-primary w-100"&gt;Elegir&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. Grid de productos
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">4. Grid de productos</h2>
+        <p>
+          Catálogo responsive: 2 columnas en móvil, 4 en desktop. Cada
+          tarjeta con imagen, nombre, precio y botón.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row row-cols-2 row-cols-lg-4 g-3">
+              <div class="col">
+                <div class="card h-100">
+                  <div class="ratio ratio-1x1 bg-primary-subtle"></div>
+                  <div class="card-body">
+                    <h3 class="h6 mb-1">Producto A</h3>
+                    <p class="text-body-secondary small mb-2">19,90 €</p>
+                    <button class="btn btn-sm btn-primary w-100">Añadir</button>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card h-100">
+                  <div class="ratio ratio-1x1 bg-success-subtle"></div>
+                  <div class="card-body">
+                    <h3 class="h6 mb-1">Producto B</h3>
+                    <p class="text-body-secondary small mb-2">24,90 €</p>
+                    <button class="btn btn-sm btn-primary w-100">Añadir</button>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card h-100">
+                  <div class="ratio ratio-1x1 bg-warning-subtle"></div>
+                  <div class="card-body">
+                    <h3 class="h6 mb-1">Producto C</h3>
+                    <p class="text-body-secondary small mb-2">14,90 €</p>
+                    <button class="btn btn-sm btn-primary w-100">Añadir</button>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card h-100">
+                  <div class="ratio ratio-1x1 bg-info-subtle"></div>
+                  <div class="card-body">
+                    <h3 class="h6 mb-1">Producto D</h3>
+                    <p class="text-body-secondary small mb-2">29,90 €</p>
+                    <button class="btn btn-sm btn-primary w-100">Añadir</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="row row-cols-2 row-cols-lg-4 g-3"&gt;
+  &lt;div class="col"&gt;
+    &lt;div class="card h-100"&gt;
+      &lt;!-- ratio mantiene la imagen cuadrada --&gt;
+      &lt;div class="ratio ratio-1x1"&gt;
+        &lt;img src="producto.jpg" class="object-fit-cover" alt="..."&gt;
+      &lt;/div&gt;
+      &lt;div class="card-body"&gt;
+        &lt;h3 class="h6 mb-1"&gt;Producto A&lt;/h3&gt;
+        &lt;p class="text-body-secondary small mb-2"&gt;19,90 €&lt;/p&gt;
+        &lt;button class="btn btn-sm btn-primary w-100"&gt;Añadir&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;!-- ...repite la columna para cada producto... --&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5. Footer
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">5. Footer de varias columnas</h2>
+        <p>
+          Footer con una columna de marca más tres de enlaces, y una línea
+          inferior separada con <code>border-top</code>.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <footer class="bg-body-tertiary border rounded-3 p-4">
+              <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                  <h3 class="h6">MiMarca</h3>
+                  <p class="text-body-secondary small mb-0">
+                    Una frase corta sobre la empresa o el producto.
+                  </p>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <h4 class="small text-uppercase text-body-secondary">Producto</h4>
+                  <ul class="list-unstyled small">
+                    <li class="mb-1"><a href="#" class="link-secondary text-decoration-none">Características</a></li>
+                    <li class="mb-1"><a href="#" class="link-secondary text-decoration-none">Precios</a></li>
+                    <li><a href="#" class="link-secondary text-decoration-none">Novedades</a></li>
+                  </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <h4 class="small text-uppercase text-body-secondary">Empresa</h4>
+                  <ul class="list-unstyled small">
+                    <li class="mb-1"><a href="#" class="link-secondary text-decoration-none">Sobre nosotros</a></li>
+                    <li class="mb-1"><a href="#" class="link-secondary text-decoration-none">Blog</a></li>
+                    <li><a href="#" class="link-secondary text-decoration-none">Contacto</a></li>
+                  </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <h4 class="small text-uppercase text-body-secondary">Legal</h4>
+                  <ul class="list-unstyled small">
+                    <li class="mb-1"><a href="#" class="link-secondary text-decoration-none">Privacidad</a></li>
+                    <li><a href="#" class="link-secondary text-decoration-none">Cookies</a></li>
+                  </ul>
+                </div>
+              </div>
+              <hr class="my-4">
+              <div class="d-flex flex-column flex-md-row justify-content-between text-body-secondary small">
+                <span>© 2026 MiMarca. Todos los derechos reservados.</span>
+                <span>Hecho con Bootstrap 5</span>
+              </div>
+            </footer>
+          </div>
+          <pre class="demo__code"><code>&lt;footer class="bg-body-tertiary border rounded-3 p-4"&gt;
+  &lt;div class="row g-4"&gt;
+    &lt;div class="col-md-6 col-lg-3"&gt;
+      &lt;h3 class="h6"&gt;MiMarca&lt;/h3&gt;
+      &lt;p class="text-body-secondary small"&gt;Una frase corta sobre la empresa.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="col-6 col-lg-3"&gt;
+      &lt;h4 class="small text-uppercase text-body-secondary"&gt;Producto&lt;/h4&gt;
+      &lt;ul class="list-unstyled small"&gt;
+        &lt;li&gt;&lt;a href="#" class="link-secondary text-decoration-none"&gt;Características&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#" class="link-secondary text-decoration-none"&gt;Precios&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;!-- ...más columnas de enlaces... --&gt;
+  &lt;/div&gt;
+
+  &lt;hr class="my-4"&gt;
+
+  &lt;div class="d-flex flex-column flex-md-row justify-content-between
+              text-body-secondary small"&gt;
+    &lt;span&gt;© 2026 MiMarca.&lt;/span&gt;
+    &lt;span&gt;Hecho con Bootstrap 5&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           6. Cierre
+           ================================================================= -->
+      <section class="border-top pt-4">
+        <h2 class="h4 mb-3">Y con esto, ya tienes todo</h2>
+        <p class="mb-0">
+          Estos patrones son la base de casi cualquier landing. Combinando
+          hero + features + pricing + footer ya tienes una página entera. El
+          siguiente paso natural es montar la landing del proyecto aplicando
+          todo lo de estos 10 bloques.
+        </p>
+      </section>
+    </main>
+
+    <footer class="border-top py-4 mt-5">
+      <div class="container footer-strong d-flex justify-content-between align-items-center small">
+        <a href="/09-posicionamiento/">← Anterior: 09 · Posicionamiento</a>
+        <a href="/">Volver al índice</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>08 · Tablas e imágenes — Bootstrap 5</title>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/">← Bootstrap 5</a>
+        <span class="navbar-text">08 · Tablas e imágenes</span>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <header class="mb-5">
+        <p class="text-uppercase text-body-secondary small mb-1">Bloque 08</p>
+        <h1 class="display-5 mb-2">Tablas e imágenes</h1>
+        <p class="lead text-body-secondary mb-0">
+          Cómo dar estilo a tablas (striped, hover, bordered, responsive) y
+          cómo trabajar con imágenes responsive, thumbnails, figuras y
+          contenedores de proporción fija.
+        </p>
+      </header>
+
+      <!-- =================================================================
+           1. Tabla básica
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">1. Tabla básica</h2>
+        <p>
+          Solo con añadir <code>.table</code> a un <code>&lt;table&gt;</code>
+          ya tienes una tabla con espaciado, bordes inferiores y tipografía
+          coherentes.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nombre</th>
+                  <th>Rol</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Ana</td><td>Diseño</td></tr>
+                <tr><td>2</td><td>Luis</td><td>Frontend</td></tr>
+                <tr><td>3</td><td>Marta</td><td>Backend</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre class="demo__code"><code>&lt;table class="table"&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;#&lt;/th&gt;
+      &lt;th&gt;Nombre&lt;/th&gt;
+      &lt;th&gt;Rol&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;Ana&lt;/td&gt;&lt;td&gt;Diseño&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;Luis&lt;/td&gt;&lt;td&gt;Frontend&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;Marta&lt;/td&gt;&lt;td&gt;Backend&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           2. Variantes de tabla
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">2. Variantes de tabla</h2>
+        <p>
+          Se combinan añadiendo más clases al <code>&lt;table&gt;</code>:
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <p class="small text-body-secondary mb-1"><code>.table-striped</code> — filas alternas con fondo</p>
+            <table class="table table-striped mb-4">
+              <thead><tr><th>Producto</th><th>Precio</th></tr></thead>
+              <tbody>
+                <tr><td>Camiseta</td><td>19,90 €</td></tr>
+                <tr><td>Pantalón</td><td>34,90 €</td></tr>
+                <tr><td>Zapatos</td><td>59,90 €</td></tr>
+              </tbody>
+            </table>
+
+            <p class="small text-body-secondary mb-1"><code>.table-hover</code> — resalta la fila al pasar el ratón</p>
+            <table class="table table-hover mb-4">
+              <thead><tr><th>Producto</th><th>Precio</th></tr></thead>
+              <tbody>
+                <tr><td>Camiseta</td><td>19,90 €</td></tr>
+                <tr><td>Pantalón</td><td>34,90 €</td></tr>
+                <tr><td>Zapatos</td><td>59,90 €</td></tr>
+              </tbody>
+            </table>
+
+            <p class="small text-body-secondary mb-1"><code>.table-bordered</code> — bordes en todas las celdas</p>
+            <table class="table table-bordered mb-4">
+              <thead><tr><th>Producto</th><th>Precio</th></tr></thead>
+              <tbody>
+                <tr><td>Camiseta</td><td>19,90 €</td></tr>
+                <tr><td>Pantalón</td><td>34,90 €</td></tr>
+              </tbody>
+            </table>
+
+            <p class="small text-body-secondary mb-1"><code>.table-sm</code> — más compacta</p>
+            <table class="table table-sm mb-0">
+              <thead><tr><th>Producto</th><th>Precio</th></tr></thead>
+              <tbody>
+                <tr><td>Camiseta</td><td>19,90 €</td></tr>
+                <tr><td>Pantalón</td><td>34,90 €</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre class="demo__code"><code>&lt;table class="table table-striped"&gt;...&lt;/table&gt;
+&lt;table class="table table-hover"&gt;...&lt;/table&gt;
+&lt;table class="table table-bordered"&gt;...&lt;/table&gt;
+&lt;table class="table table-sm"&gt;...&lt;/table&gt;
+
+&lt;!-- Se pueden combinar --&gt;
+&lt;table class="table table-striped table-hover table-sm"&gt;...&lt;/table&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3. Tabla de color y filas/celdas con color
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">3. Color en tablas</h2>
+        <p>
+          Puedes colorear la tabla entera con <code>.table-*</code>, o filas y
+          celdas sueltas con la misma clase aplicada a <code>&lt;tr&gt;</code>
+          o <code>&lt;td&gt;</code>.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <p class="small text-body-secondary mb-1">Cabecera oscura — <code>.table-dark</code> en el thead</p>
+            <table class="table mb-4">
+              <thead class="table-dark">
+                <tr><th>Estado</th><th>Pedido</th></tr>
+              </thead>
+              <tbody>
+                <tr class="table-success"><td>Entregado</td><td>#1024</td></tr>
+                <tr class="table-warning"><td>En camino</td><td>#1025</td></tr>
+                <tr class="table-danger"><td>Cancelado</td><td>#1026</td></tr>
+                <tr><td>Normal</td><td>#1027</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre class="demo__code"><code>&lt;table class="table"&gt;
+  &lt;thead class="table-dark"&gt;
+    &lt;tr&gt;&lt;th&gt;Estado&lt;/th&gt;&lt;th&gt;Pedido&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr class="table-success"&gt;&lt;td&gt;Entregado&lt;/td&gt;&lt;td&gt;#1024&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr class="table-warning"&gt;&lt;td&gt;En camino&lt;/td&gt;&lt;td&gt;#1025&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr class="table-danger"&gt;&lt;td&gt;Cancelado&lt;/td&gt;&lt;td&gt;#1026&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;!-- Variantes: table-primary, table-secondary, table-success,
+     table-danger, table-warning, table-info, table-light, table-dark --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. Tabla responsive
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">4. Tabla responsive</h2>
+        <p>
+          Si una tabla tiene muchas columnas, envuélvela en
+          <code>.table-responsive</code>: en pantallas estrechas aparece un
+          scroll horizontal en lugar de romper el layout.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Nombre</th><th>Email</th>
+                    <th>Departamento</th><th>Ciudad</th><th>Teléfono</th><th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>Ana López</td><td>ana@ej.com</td><td>Diseño</td><td>Madrid</td><td>600 111 222</td><td>Activo</td></tr>
+                  <tr><td>2</td><td>Luis Gil</td><td>luis@ej.com</td><td>Frontend</td><td>Valencia</td><td>600 333 444</td><td>Activo</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small text-body-secondary mb-0 mt-2">
+              Estrecha la ventana y verás que la tabla hace scroll en vez de desbordarse.
+            </p>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="table-responsive"&gt;
+  &lt;table class="table"&gt;
+    ...
+  &lt;/table&gt;
+&lt;/div&gt;
+
+&lt;!-- También por breakpoint: table-responsive-md
+     (solo hace scroll por debajo de md) --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5. Imágenes responsive
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">5. Imágenes responsive</h2>
+        <p>
+          Por defecto una imagen mantiene su tamaño original y puede
+          desbordar. Con <code>.img-fluid</code> nunca se sale: se adapta al
+          ancho del contenedor (<code>max-width: 100%; height: auto</code>).
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <p class="small text-body-secondary mb-1"><code>.img-fluid</code></p>
+                <div class="bg-primary-subtle border border-primary-subtle rounded d-flex align-items-center justify-content-center" style="height: 140px;">
+                  <span class="text-primary-emphasis small">imagen que se adapta al ancho</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <p class="small text-body-secondary mb-1"><code>.img-thumbnail</code> — borde + padding</p>
+                <div class="img-thumbnail d-flex align-items-center justify-content-center" style="height: 140px;">
+                  <span class="text-body-secondary small">imagen con marco</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Imagen responsive: nunca desborda --&gt;
+&lt;img src="foto.jpg" class="img-fluid" alt="..."&gt;
+
+&lt;!-- Imagen con marco (borde + padding redondeado) --&gt;
+&lt;img src="foto.jpg" class="img-thumbnail" alt="..."&gt;
+
+&lt;!-- Redondear esquinas o hacerla circular --&gt;
+&lt;img src="foto.jpg" class="rounded" alt="..."&gt;
+&lt;img src="avatar.jpg" class="rounded-circle" width="64" alt="..."&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           6. Figure
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">6. Figure (imagen con pie de foto)</h2>
+        <p>
+          Para una imagen con su leyenda semántica, Bootstrap estiliza el
+          elemento HTML <code>&lt;figure&gt;</code> con <code>.figure</code>.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <figure class="figure">
+              <div class="figure-img img-fluid rounded bg-success-subtle border border-success-subtle d-flex align-items-center justify-content-center" style="height: 140px; width: 240px;">
+                <span class="text-success-emphasis small">imagen</span>
+              </div>
+              <figcaption class="figure-caption">Un pie de foto descriptivo.</figcaption>
+            </figure>
+          </div>
+          <pre class="demo__code"><code>&lt;figure class="figure"&gt;
+  &lt;img src="foto.jpg" class="figure-img img-fluid rounded" alt="..."&gt;
+  &lt;figcaption class="figure-caption"&gt;Un pie de foto descriptivo.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           7. Ratio
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">7. Ratio (proporción fija)</h2>
+        <p>
+          Para vídeos, iframes o mapas embebidos que tienen que mantener una
+          proporción exacta (16:9, 4:3, 1:1...), usa <code>.ratio</code>. El
+          contenido de dentro se estira para llenar la caja.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <p class="small text-body-secondary mb-1"><code>ratio-16x9</code></p>
+                <div class="ratio ratio-16x9">
+                  <div class="bg-info-subtle border border-info-subtle rounded d-flex align-items-center justify-content-center">
+                    <span class="text-info-emphasis small">16:9</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <p class="small text-body-secondary mb-1"><code>ratio-1x1</code></p>
+                <div class="ratio ratio-1x1">
+                  <div class="bg-warning-subtle border border-warning-subtle rounded d-flex align-items-center justify-content-center">
+                    <span class="text-warning-emphasis small">1:1</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Vídeo de YouTube que mantiene el 16:9 a cualquier ancho --&gt;
+&lt;div class="ratio ratio-16x9"&gt;
+  &lt;iframe src="https://www.youtube.com/embed/..." allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+
+&lt;!-- Proporciones disponibles: ratio-1x1, ratio-4x3, ratio-16x9, ratio-21x9 --&gt;</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-top py-4 mt-5">
+      <div class="container footer-strong d-flex justify-content-between align-items-center small">
+        <a href="/07-theming/">← Anterior: 07 · Theming</a>
+        <a href="/09-posicionamiento/">Siguiente: 09 · Posicionamiento →</a>
+      </div>
+    </footer>
+  </body>
+</html>

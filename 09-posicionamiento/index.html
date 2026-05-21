@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>09 · Posicionamiento — Bootstrap 5</title>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/">← Bootstrap 5</a>
+        <span class="navbar-text">09 · Posicionamiento</span>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <header class="mb-5">
+        <p class="text-uppercase text-body-secondary small mb-1">Bloque 09</p>
+        <h1 class="display-5 mb-2">Posicionamiento y helpers</h1>
+        <p class="lead text-body-secondary mb-0">
+          Utilidades de <code>position</code>, anclajes con
+          <code>top/start/translate</code>, elementos fijos y sticky,
+          <code>object-fit</code>, <code>overflow</code> y <code>z-index</code>.
+        </p>
+      </header>
+
+      <!-- =================================================================
+           1. La propiedad position
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">1. Utilidades de <code>position</code></h2>
+        <p>
+          Estas clases aplican directamente la propiedad CSS
+          <code>position</code>. La más importante es
+          <code>position-relative</code> en un padre, para que sus hijos
+          <code>position-absolute</code> se posicionen respecto a él.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="position-relative bg-primary-subtle border border-primary-subtle rounded" style="height: 140px;">
+              <span class="small text-primary-emphasis p-2 d-inline-block">Padre con <code>position-relative</code></span>
+              <div class="position-absolute top-0 end-0 m-2 badge text-bg-danger">top-0 end-0</div>
+              <div class="position-absolute bottom-0 start-0 m-2 badge text-bg-success">bottom-0 start-0</div>
+              <div class="position-absolute top-50 start-50 translate-middle badge text-bg-dark">centrado</div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- El padre marca el punto de referencia --&gt;
+&lt;div class="position-relative"&gt;
+
+  &lt;!-- Hijos posicionados respecto al padre --&gt;
+  &lt;div class="position-absolute top-0 end-0"&gt;Arriba derecha&lt;/div&gt;
+  &lt;div class="position-absolute bottom-0 start-0"&gt;Abajo izquierda&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;!-- Clases: position-static | position-relative | position-absolute
+     | position-fixed | position-sticky --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           2. Anclaje: top, start, end, bottom
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">2. Anclaje: <code>top</code>, <code>start</code>, <code>end</code>, <code>bottom</code></h2>
+        <p>
+          Junto a <code>position-absolute</code> usas estas clases para
+          decidir a qué borde se pega el elemento. Los valores son
+          <code>0</code>, <code>50</code> y <code>100</code> (porcentajes).
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="position-relative bg-body-tertiary border rounded" style="height: 160px;">
+              <span class="position-absolute top-0 start-0 m-1 badge text-bg-primary">top-0 start-0</span>
+              <span class="position-absolute top-0 start-50 translate-middle-x m-1 badge text-bg-primary">top-0 start-50</span>
+              <span class="position-absolute top-0 end-0 m-1 badge text-bg-primary">top-0 end-0</span>
+              <span class="position-absolute top-50 start-50 translate-middle badge text-bg-dark">top-50 start-50</span>
+              <span class="position-absolute bottom-0 start-0 m-1 badge text-bg-success">bottom-0 start-0</span>
+              <span class="position-absolute bottom-0 end-0 m-1 badge text-bg-success">bottom-0 end-0</span>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- start-0 = pegado a la izquierda, end-0 = a la derecha --&gt;
+&lt;span class="position-absolute top-0 start-0"&gt;...&lt;/span&gt;
+&lt;span class="position-absolute top-0 end-0"&gt;...&lt;/span&gt;
+&lt;span class="position-absolute bottom-0 end-0"&gt;...&lt;/span&gt;
+
+&lt;!-- Valores posibles: 0 | 50 | 100 --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3. Translate-middle
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">3. <code>translate-middle</code> (el truco del centrado)</h2>
+        <p>
+          <code>start-50</code> coloca el <em>borde izquierdo</em> del
+          elemento en el centro, no su centro real. Para centrarlo de verdad
+          necesitas <code>translate-middle</code>, que lo desplaza media
+          anchura y media altura hacia atrás.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <p class="small text-body-secondary mb-1">Solo <code>start-50</code> — descentrado</p>
+                <div class="position-relative bg-danger-subtle border border-danger-subtle rounded" style="height: 100px;">
+                  <span class="position-absolute top-50 start-50 badge text-bg-danger">aquí</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <p class="small text-body-secondary mb-1">Con <code>translate-middle</code> — centrado real</p>
+                <div class="position-relative bg-success-subtle border border-success-subtle rounded" style="height: 100px;">
+                  <span class="position-absolute top-50 start-50 translate-middle badge text-bg-success">aquí</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- Centrado perfecto en ambos ejes --&gt;
+&lt;div class="position-relative"&gt;
+  &lt;span class="position-absolute top-50 start-50 translate-middle"&gt;
+    Centrado
+  &lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Solo un eje: translate-middle-x  o  translate-middle-y --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. Caso real: badge en esquina
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">4. Caso real: badge de notificación</h2>
+        <p>
+          La combinación más típica de todo esto: un contador pegado a la
+          esquina de un botón o un icono.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <button type="button" class="btn btn-primary position-relative">
+              Notificaciones
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">
+                9+
+              </span>
+            </button>
+          </div>
+          <pre class="demo__code"><code>&lt;button class="btn btn-primary position-relative"&gt;
+  Notificaciones
+  &lt;span class="position-absolute top-0 start-100 translate-middle
+               badge rounded-pill text-bg-danger"&gt;
+    9+
+  &lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- start-100 = borde derecho del botón
+     translate-middle = lo recoloca a caballo de la esquina --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5. Fixed y sticky
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">5. Elementos fijos y sticky</h2>
+        <p>
+          Bootstrap trae clases listas para barras que se quedan ancladas:
+        </p>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr><th>Clase</th><th>Qué hace</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>.fixed-top</code></td>
+                <td>Pega el elemento arriba del todo de la ventana, siempre visible aunque hagas scroll.</td>
+              </tr>
+              <tr>
+                <td><code>.fixed-bottom</code></td>
+                <td>Igual pero abajo. Útil para barras de acciones móviles.</td>
+              </tr>
+              <tr>
+                <td><code>.sticky-top</code></td>
+                <td>El elemento hace scroll normal hasta llegar arriba, y ahí se queda pegado. Es lo que usan los navbar de esta doc.</td>
+              </tr>
+              <tr>
+                <td><code>.sticky-bottom</code></td>
+                <td>Versión sticky anclada abajo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alert alert-info mb-0">
+          El navbar de arriba de esta página usa <code>sticky-top</code>:
+          haz scroll y verás que se queda fijo en la parte superior.
+        </div>
+      </section>
+
+      <!-- =================================================================
+           6. object-fit
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">6. <code>object-fit</code> (recortar imágenes)</h2>
+        <p>
+          Cuando una imagen tiene que rellenar una caja de tamaño fijo sin
+          deformarse, <code>object-fit-cover</code> la recorta para encajar
+          (como <code>background-size: cover</code> pero para
+          <code>&lt;img&gt;</code>).
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row g-3">
+              <div class="col-6 col-md-3">
+                <p class="small text-body-secondary mb-1"><code>cover</code></p>
+                <div class="bg-primary-subtle border rounded" style="height: 100px;"></div>
+              </div>
+              <div class="col-6 col-md-3">
+                <p class="small text-body-secondary mb-1"><code>contain</code></p>
+                <div class="bg-success-subtle border rounded" style="height: 100px;"></div>
+              </div>
+            </div>
+            <p class="small text-body-secondary mb-0 mt-2">
+              (Aquí van cajas de color porque no usamos imágenes reales, pero
+              la clase se pone sobre el <code>&lt;img&gt;</code>.)
+            </p>
+          </div>
+          <pre class="demo__code"><code>&lt;!-- La imagen rellena la caja recortando lo que sobra --&gt;
+&lt;img src="foto.jpg" class="object-fit-cover rounded"
+     style="width: 100%; height: 200px;" alt="..."&gt;
+
+&lt;!-- Opciones: object-fit-contain | object-fit-cover
+     | object-fit-fill | object-fit-scale | object-fit-none --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           7. Overflow
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">7. <code>overflow</code></h2>
+        <p>
+          Controla qué pasa cuando el contenido no cabe en su caja.
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <p class="small text-body-secondary mb-1"><code>overflow-auto</code> — scroll si hace falta</p>
+                <div class="overflow-auto border rounded p-2" style="height: 90px;">
+                  <p class="mb-2">Línea 1</p>
+                  <p class="mb-2">Línea 2</p>
+                  <p class="mb-2">Línea 3</p>
+                  <p class="mb-2">Línea 4</p>
+                  <p class="mb-0">Línea 5</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <p class="small text-body-secondary mb-1"><code>overflow-hidden</code> — recorta lo que sobra</p>
+                <div class="overflow-hidden border rounded p-2" style="height: 90px;">
+                  <p class="mb-2">Línea 1</p>
+                  <p class="mb-2">Línea 2</p>
+                  <p class="mb-2">Línea 3</p>
+                  <p class="mb-2">Línea 4</p>
+                  <p class="mb-0">Línea 5</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="overflow-auto"&gt;...&lt;/div&gt;     &lt;!-- scroll solo si sobra --&gt;
+&lt;div class="overflow-hidden"&gt;...&lt;/div&gt;   &lt;!-- recorta lo que no cabe --&gt;
+&lt;div class="overflow-scroll"&gt;...&lt;/div&gt;   &lt;!-- scroll siempre --&gt;
+&lt;div class="overflow-visible"&gt;...&lt;/div&gt;  &lt;!-- deja desbordar --&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           8. z-index
+           ================================================================= -->
+      <section class="mb-5">
+        <h2 class="h3 mb-3">8. <code>z-index</code></h2>
+        <p>
+          Decide qué elemento se dibuja encima de cuál cuando se solapan.
+          Bootstrap expone <code>z-0</code> a <code>z-3</code> más
+          <code>z-n1</code> (negativo). Solo funciona sobre elementos
+          posicionados (no <code>static</code>).
+        </p>
+        <div class="demo">
+          <div class="demo__preview">
+            <div class="position-relative" style="height: 120px;">
+              <div class="position-absolute top-0 start-0 z-1 bg-primary text-white rounded p-3" style="width: 120px;">z-1</div>
+              <div class="position-absolute top-0 start-0 z-2 bg-warning rounded p-3" style="width: 120px; margin-left: 40px; margin-top: 20px;">z-2</div>
+              <div class="position-absolute top-0 start-0 z-3 bg-success text-white rounded p-3" style="width: 120px; margin-left: 80px; margin-top: 40px;">z-3</div>
+            </div>
+          </div>
+          <pre class="demo__code"><code>&lt;div class="position-absolute z-1"&gt;Detrás&lt;/div&gt;
+&lt;div class="position-absolute z-3"&gt;Delante&lt;/div&gt;
+
+&lt;!-- Valores: z-n1 | z-0 | z-1 | z-2 | z-3 --&gt;</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-top py-4 mt-5">
+      <div class="container footer-strong d-flex justify-content-between align-items-center small">
+        <a href="/08-tablas-imagenes/">← Anterior: 08 · Tablas e imágenes</a>
+        <a href="/10-patrones/">Siguiente: 10 · Patrones →</a>
+      </div>
+    </footer>
+  </body>
+</html>
